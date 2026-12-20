@@ -9,6 +9,6 @@ Novel visual isekai 8-bit dalam Bahasa Melayu, sekali dengan battle JRPG, gacha 
 2. Bagi kod party kat kawan (maksimum 4 orang).
 3. Kawan buka link yang sama, tekan **👥 CO-OP** dan masukkan kod.
 
-Co-op guna [PeerJS](https://peerjs.com) (MIT): pelayar bersambung terus antara satu sama lain, tanpa akaun atau login.
+Co-op guna pelayan MQTT awam (EMQX / HiveMQ / Mosquitto) melalui WebSocket, tanpa akaun atau login. Nama hunter dan sembang dalam party boleh dibaca sesiapa yang tahu kod party, jadi jangan kongsi maklumat peribadi.
 
 Keseluruhan game ialah satu fail `index.html`.
