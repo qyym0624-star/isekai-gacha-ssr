@@ -1526,7 +1526,8 @@ function onStatus(e){const b=e.target.closest('button');if(!b||b.disabled)return
   if(d.use){useItem(d.use);save();return renderStatus(s.dataset.to)}
   if(d.sv!==undefined){try{localStorage.setItem(slotKey(+d.sv),JSON.stringify({t:Date.now(),d:JSON.parse(packSave()).d}));toast('Disimpan ke Slot '+(+d.sv+1),'#6dff8a')}catch(e){toast('Gagal simpan','#ff6a6a')}return renderStatus(s.dataset.to)}
   if(d.ld!==undefined){const v=slotInfo(+d.ld);const m=v&&okSave(v.d)?migrate(v.d):null;if(m)loadInto(m);else toast('Save rosak','#ff6a6a');return}
-  if(d.exp){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([packSave()],{type:'application/json'}));a.download=`isekai-save-${(S.name||'hunter').replace(/[^\w-]/g,'')}-lv${S.lv}.json`;document.body.append(a);a.click();a.remove();toast('Fail save dimuat turun','#6dff8a');return}
+  if(d.exp){const fn=`isekai-save-${(S.name||'hunter').replace(/[^\w-]/g,'')}-lv${S.lv}.json`;const dlP=window.claude&&window.claude.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+    dlP.then(dl=>{if(dl)return dl.save({filename:fn,data:packSave()}).then(()=>toast('Fail save disimpan','#6dff8a'),()=>toast('Simpan dibatalkan','#ffb040'));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([packSave()],{type:'application/json'}));a.download=fn;document.body.append(a);a.click();a.remove();toast('Fail save dimuat turun','#6dff8a')});return}
   if(d.code){const c=btoa(unescape(encodeURIComponent(packSave())));const t=$('svCode');t.value=c;t.select();try{navigator.clipboard.writeText(c).then(()=>toast('Kod disalin!','#6dff8a'),()=>toast('Salin kod dalam kotak','#ffb040'))}catch(e){toast('Salin kod dalam kotak','#ffb040')}return}
   if(d.imp){$('impFile').click();return}
   if(d.ldcode){const v=unpack($('svCode').value);if(v)loadInto(v);else toast('Kod save tak sah','#ff6a6a');return}
