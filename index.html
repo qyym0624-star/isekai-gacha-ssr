@@ -454,6 +454,187 @@ body{font-weight:500;letter-spacing:.01em}
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button,.wsp,#box{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 input,textarea,select{font-size:16px!important}
+
+/* art v11 ================================================================ */
+/* -- asas: piksel tajam, tiada pilih teks / callout pada UI permainan -- */
+img,canvas,.bgi,.wworld,.wfar{image-rendering:pixelated}
+body,.scr,#play,#walk,button,.wb,.cmd,.opt,.hb{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea,.mpchat{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img{-webkit-user-drag:none}
+html,body{height:100dvh}
+/* -- amaran potret: sekat permainan -- */
+#rotblk{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(#0a0a1a 0 3px,#14102e 3px 6px);color:#fff;text-align:center;padding:24px max(24px,env(safe-area-inset-right)) 24px max(24px,env(safe-area-inset-left));touch-action:none;outline:none}
+#rotblk .rb{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:320px}
+#rotblk b{font:800 18px/1.4 var(--lab);color:#ffe24a;text-shadow:2px 2px 0 #000}
+#rotblk small{font:600 14px/1.5 var(--lab);color:#d4d4f6}
+.rbph{width:56px;height:96px;border:5px solid #fff;border-radius:10px;box-shadow:0 0 0 3px #000,4px 4px 0 3px #000;background:#2a3aa8;position:relative;animation:rbrot 2s steps(6) infinite}
+.rbph i{position:absolute;left:50%;bottom:5px;width:10px;height:4px;margin-left:-5px;background:#fff}
+@keyframes rbrot{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+html.blk #play,html.blk #title,html.blk #create,html.blk #end,html.blk #mp{pointer-events:none}
+/* -- saiz tulisan sederhana & konsisten -- */
+body{font-size:17px}
+#txt{font-size:clamp(16px,1.9vw,19px)!important;line-height:1.5}
+#panel{font-size:16px}.q{font-size:18px}.opt{font-size:16px;min-height:44px}.opt small{font-size:14px}.opt .eff{font-size:13px}
+.cmd{font-size:15px}.cmd small{font-size:12px}.rows{font-size:16px}.sk2{font-size:15px}
+.hb{font-size:13px;border-width:2px;border-radius:6px;padding:7px 10px;box-shadow:0 3px 0 #000}
+.btn{font-size:14px;border-radius:6px}
+#panel h3,.win h3{font-size:16px}
+.win{border-width:3px;border-radius:8px}
+#tag{font-size:13px;border-radius:6px}
+/* -- skrin rendah (telefon landskap) -- */
+html.ls body{font-size:15px}
+html.ls #hud{padding:5px max(8px,env(safe-area-inset-right)) 5px max(8px,env(safe-area-inset-left))!important;gap:6px!important;flex-wrap:nowrap!important}
+html.ls #hud .hud-r{width:auto!important;gap:4px!important;flex-wrap:nowrap!important}
+html.ls #hud .hb{font-size:11px!important;padding:4px 7px!important;min-height:28px!important}
+html.ls #hud .hl{display:none}html.ls #chap{max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.ls .toast{top:40px!important}html.ls .toast div{font-size:11px!important;padding:4px 8px!important}
+html.ls #box{min-height:80px!important;padding:8px 12px!important;width:min(820px,calc(100% - 16px))!important;bottom:6px}
+html.ls #txt{font-size:15px!important;min-height:2.6em}
+html.ls #cast{--boxh:90px!important}
+html.ls .ch img{height:clamp(60px,30vh,150px);max-width:18vw}
+html.ls #play.pop #cast{bottom:auto!important;top:44px;left:0;right:auto;width:36%;justify-content:center}
+html.ls #play.pop .ch img{height:clamp(50px,26vh,110px)!important}
+html.ls #panel{top:50%!important;bottom:auto!important;left:auto!important;right:max(8px,env(safe-area-inset-right))!important;transform:translateY(-46%)!important;width:min(560px,62%)!important;max-height:calc(100% - 52px)!important;font-size:14px!important;padding:10px 12px!important}
+html.ls #panel h3{font-size:14px}html.ls #panel .k{font-size:11px}html.ls #panel .q,html.ls .q{font-size:15px}
+html.ls .opt{padding:6px 10px;min-height:38px;font-size:14px}html.ls .opt .eff{font-size:12px}
+html.ls .btn{font-size:12px;min-height:40px;padding:8px 12px}
+html.ls .wb{width:52px;height:52px;font-size:17px}html.ls .wa{width:62px;height:62px;font-size:12px}html.ls .wmenu{font-size:12px;padding:7px 12px}
+html.ls .wtip{top:40px;font-size:11px}html.ls .wnm{font-size:10px}
+html.ls #blog.ffmsg{top:38px;font-size:13px;padding:5px 10px}
+html.ls .popen{font-size:12px;padding:7px 10px}
+html.ls #title h1{font-size:clamp(22px,7vh,40px)}html.ls #title .ln{font-size:13px;padding:5px 10px}html.ls #title .wrap{gap:4px;padding:8px}
+html.ls #tparty img{height:16vh}html.ls #title .btns{margin-top:6px;gap:10px}html.ls .press{font-size:11px!important}
+html.ls #create .in{padding:10px 14px}html.ls #create h2{font-size:18px;margin:4px 0}html.ls #create .sub{font-size:13px;margin:2px 0 6px}
+html.ls .q2{font-size:17px!important;margin:4px 0 8px!important}html.ls .dw{font-size:14px}html.ls #cwrap{gap:8px}
+html.ls #status .win,html.ls #mp .win{max-height:calc(100% - 8px);font-size:14px}html.ls .rows{font-size:14px}
+html.ls .stg{grid-template-columns:72px minmax(0,1fr)}html.ls .stg img{width:72px}
+html.ls #loop h2{font-size:20px}
+#create{overflow-y:auto!important}
+/* -- mod jalan: tanah sekata, parallax, prop -- */
+#play{--gy:13%;--bwh:190px}
+html.ls #play{--gy:11%}
+#walk .wsp,#walk .wme,#walk .wfol{bottom:var(--gy)!important}
+#walk .wsp img.wnpc,#walk .wme{height:calc(var(--wu)*20)!important}
+#walk .wfol{height:calc(var(--wu)*15)!important}
+#walk .wme.mv{animation:none!important}
+.wsp img.wpi{height:calc(var(--wu)*var(--h))!important;width:auto;animation:none!important;filter:drop-shadow(calc(var(--wu)*.5) calc(var(--wu)*.5) 0 rgba(0,0,0,.35))}
+.wsp img.wpi.por{filter:drop-shadow(0 0 calc(var(--wu)*2) rgba(160,120,255,.8))}
+.wsp.gate.gS img.wpi,.wsp.gate.gA img.wpi{filter:drop-shadow(0 0 calc(var(--wu)*2) #ff3a4a)}
+.wsp img.wpi.cry{filter:drop-shadow(0 0 calc(var(--wu)*2) rgba(220,140,255,.8));animation:bob 1.6s steps(2) infinite!important}
+.wsp img.wnpc.hop{animation:hop .5s steps(3) 1!important}
+.wbub{top:-30px}.wbub img{width:calc(var(--wu)*5);min-width:28px;height:auto}
+.wnm{border-radius:4px;opacity:.85;max-width:44vw;overflow:hidden;text-overflow:ellipsis}
+.wfar{position:absolute;top:0;bottom:0;left:0;background-repeat:repeat-x;background-size:auto 100%;will-change:transform}
+.wcl{position:absolute;width:calc(var(--wu)*24);opacity:.9;animation:wcl 26s linear infinite alternate}
+@keyframes wcl{to{transform:translateX(calc(var(--wu)*30))}}
+.wgnd{position:absolute;left:0;right:0;bottom:0;height:calc(var(--gy) + var(--wu)*5);background-size:calc(var(--wu)*16) calc(var(--wu)*16);z-index:0;box-shadow:0 calc(var(--wu)*-1) 0 rgba(0,0,0,.25)}
+.wbunt{position:absolute;left:0;right:0;top:22%;height:calc(var(--wu)*8);background-size:calc(var(--wu)*16) 100%;background-repeat:repeat-x;z-index:0}
+.wprop{position:absolute;bottom:calc(var(--gy) + var(--wu)*3);transform:translateX(-50%);z-index:0;pointer-events:none}
+.wprop.back{bottom:calc(var(--gy) + var(--wu)*4)}
+.wprop img{display:block;width:calc(var(--wu)*var(--w));height:calc(var(--wu)*var(--h));filter:drop-shadow(calc(var(--wu)*.6) calc(var(--wu)*.6) 0 rgba(0,0,0,.3))}
+.aglow{position:absolute;width:calc(var(--wu)*16);height:calc(var(--wu)*16);transform:translate(-50%,-50%);background:radial-gradient(circle,var(--gc,#ffe9a0) 0,transparent 65%);opacity:.3;animation:aglow 1.4s steps(2) infinite;pointer-events:none}
+.aglow.n{opacity:.65;width:calc(var(--wu)*28);height:calc(var(--wu)*28)}
+@keyframes aglow{50%{opacity:.45;transform:translate(-50%,-50%) scale(1.1)}}
+.wfront{position:absolute;left:0;bottom:0;height:calc(var(--wu)*6);background-repeat:repeat-x;background-size:calc(var(--wu)*32) 100%;z-index:2;pointer-events:none;will-change:transform}
+.wamb{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+#artamb{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.am{position:absolute;width:4px;height:4px;animation:amUp 8s linear infinite}
+.am.petal{background:#ffb8d8;animation-name:amFall}.am.snow{background:#fff;animation-name:amFall}
+.am.ember{background:#ff9a3a;box-shadow:0 0 6px #ff6a1a}.am.bubble{border:2px solid rgba(220,250,255,.7);width:8px;height:8px}
+.am.firefly{background:#d8ff6a;box-shadow:0 0 8px #d8ff6a;animation-name:amFly}.am.wisp{background:rgba(160,255,210,.6);width:8px;height:8px;box-shadow:0 0 10px #8affc8;animation-name:amFly}
+.am.dust{background:rgba(255,255,230,.5);width:3px;height:3px;animation-name:amFly}.am.spark{background:#dff8ff;animation-name:amTw}
+@keyframes amFall{0%{transform:translate(0,0)}100%{transform:translate(-80px,900px)}}
+@keyframes amUp{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(24px,-520px);opacity:0}}
+@keyframes amFly{0%,100%{transform:translate(0,0);opacity:.2}25%{transform:translate(30px,-20px);opacity:1}50%{transform:translate(60px,10px);opacity:.4}75%{transform:translate(20px,30px);opacity:1}}
+@keyframes amTw{0%,100%{opacity:0}50%{opacity:1;transform:scale(1.6)}}
+/* -- battle: musuh kiri, party kanan atas jalur tanah; tingkap bawah 3 lajur -- */
+#btgnd{position:absolute;left:0;right:0;bottom:0;height:calc(var(--bwh) + 34px + var(--pu)*12);background-size:calc(var(--pu)*16) calc(var(--pu)*16);z-index:0;pointer-events:none;border-top:calc(var(--pu)*1) solid rgba(0,0,0,.35)}
+#btgnd:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.5))}
+#play.btl #foe{left:clamp(16px,8%,120px)!important;top:auto!important;bottom:calc(var(--bwh) + 24px)!important;transform:none!important;gap:4px}
+#play.btl #foe #fimg{height:calc(var(--fu)*20)!important;max-height:none}
+#play.btl #foe.boss #fimg{height:calc(var(--fb)*20)!important}
+#play.btl #foe:before{content:"";position:absolute;left:18%;right:18%;bottom:6px;height:calc(var(--pu)*4);background:rgba(0,0,0,.35);border-radius:50%;z-index:-1}
+#play.btl #cast.bt{display:grid!important;grid-template-columns:repeat(2,auto);grid-auto-flow:row;gap:calc(var(--pu)*2) calc(var(--pu)*5);left:auto!important;right:clamp(16px,7%,110px)!important;top:auto!important;bottom:calc(var(--bwh) + 22px)!important;align-items:end;justify-items:center;padding:0}
+#play.btl #cast.bt .ch{margin:0!important}
+#play.btl #cast.bt .ch:nth-child(odd){margin-right:calc(var(--pu)*6)!important}
+#play.btl #cast.bt .ch>img{height:calc(var(--pu)*20)!important;max-width:none}
+#play.btl #cast.bt .ch[data-id="pet"] img{height:calc(var(--pu)*15)!important;margin:0}
+#play.btl #bwin.ff{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:8px;width:auto;height:var(--bwh)!important;grid-template-columns:minmax(0,25%) minmax(0,1fr) minmax(0,30%)!important;gap:6px}
+#play.btl .ffe{grid-column:1;grid-row:1}#play.btl .ffp{grid-column:2;grid-row:1}
+#play.btl .ffc{position:static!important;width:auto!important;grid-column:3;grid-row:1;padding:6px 4px;justify-content:flex-start}
+#play.btl #bwin.ff:not(:has(.ffc)) .ffp{grid-column:2/4}
+#play.btl #bwin.ff.items .ffc{grid-column:2/4!important;width:auto!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));align-content:start}
+#play.btl #bwin.ff.items .ffp{display:none}
+#play.btl #bwin.ff.items .ffh{grid-column:1/-1}
+.ffe,.ffp,.ffc{border-radius:8px}
+.ffen{font-size:16px}.ffhp{font-size:13px}
+.ffc .cmd{font-size:15px;padding:3px 8px 3px 26px}.ffc .cmd small{font-size:11px}
+.ffr{font-size:15px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.6fr) 64px}
+.ffr.ffhd{font-size:11px}.ffr.npc{font-size:13px}
+html.ls #play.btl #bwin.ff{bottom:4px;gap:4px;grid-template-columns:minmax(0,24%) minmax(0,1fr) minmax(0,34%)!important}
+html.ls .ffe,html.ls .ffp{padding:6px 8px}html.ls .ffen{font-size:13px}html.ls .ffhp{font-size:11px}
+html.ls .ffc{padding:4px 2px!important;gap:0}html.ls .ffc .cmd{font-size:12px;padding:2px 4px 2px 20px;min-height:0}html.ls .ffc .cmd small{font-size:10px}
+html.ls .ffc .cmd:focus::before,html.ls .ffc .cmd:hover:not(:disabled)::before{font-size:14px}
+html.ls .ffr{font-size:12px;gap:6px;padding:1px 0;grid-template-columns:minmax(0,1.5fr) auto 26px 44px}html.ls .ffr.ffhd{font-size:9px}html.ls .ffr.npc{font-size:11px;grid-template-columns:minmax(0,1fr) auto}
+html.ls .ffauto{font-size:9px}
+/* kesan kena: kelip putih + gegar */
+#play #fimg.hit,#cast .ch img.hit{animation:artHit .42s steps(1) 1!important}
+@keyframes artHit{0%{filter:brightness(0) invert(1);transform:translateX(-6px)}16%{filter:none;transform:translateX(6px)}32%{filter:brightness(0) invert(1);transform:translateX(-4px)}50%{filter:none;transform:translateX(3px)}70%{transform:translateX(-1px)}100%{filter:none;transform:none}}
+/* nombor DAMAGE */
+.dmg.art{position:absolute;left:50%;top:30%;display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap;z-index:7;pointer-events:none;font-family:var(--px);animation:artPop 1.15s cubic-bezier(.2,.8,.3,1) forwards;transform:translate(calc(-50% + var(--dx,0px)),var(--dy,0px))}
+.dmg.art b{font-size:26px;font-weight:400;color:#fff;letter-spacing:1px;text-shadow:3px 0 #120a1a,-3px 0 #120a1a,0 3px #120a1a,0 -3px #120a1a,3px 3px #120a1a,-3px 3px #120a1a,3px -3px #120a1a,-3px -3px #120a1a,0 6px rgba(0,0,0,.35)}
+.dmg.art.c b{font-size:34px;color:#ffe24a}
+.dmg.art small{font:10px var(--px);color:#fff;background:#e0283c;padding:4px 6px;border:2px solid #120a1a;box-shadow:2px 2px 0 #120a1a;animation:artCr .18s steps(2) 4}
+.dmg.art.m b{font-size:20px;color:#bfe0ff;transform:skewX(-10deg)}
+.dmg.art.h b{color:#6dff8a}
+.dmg.art.s{flex-direction:row;gap:5px}.dmg.art.s img{width:27px;height:27px}.dmg.art.s b{font-size:14px}
+@keyframes artPop{0%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),var(--dy,0px)) scale(.3)}12%{opacity:1;transform:translate(calc(-50% + var(--dx,0px)),calc(var(--dy,0px) - 34px)) scale(1.25)}24%{transform:translate(calc(-50% + var(--dx,0px)),calc(var(--dy,0px) - 18px)) scale(1)}34%{transform:translate(calc(-50% + var(--dx,0px)),calc(var(--dy,0px) - 24px))}80%{opacity:1;transform:translate(calc(-50% + var(--dx,0px)),calc(var(--dy,0px) - 28px))}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),calc(var(--dy,0px) - 50px))}}
+@keyframes artCr{50%{background:#ffe24a;color:#120a1a}}
+#cast .ch .dmg.art{top:10%}
+html.ls .dmg.art b{font-size:18px}html.ls .dmg.art.c b{font-size:23px}html.ls .dmg.art.s b{font-size:11px}html.ls .dmg.art.s img{width:18px;height:18px}html.ls .dmg.art small{font-size:8px;padding:2px 4px}
+/* ikon status atas sprite */
+.stfx.art{position:absolute;inset:0;top:0!important;pointer-events:none;z-index:5}
+.stfx.art .sticons{position:absolute;left:50%;top:-4px;transform:translate(-50%,-100%);display:flex;gap:3px}
+#cast .ch .stfx.art .sticons{left:auto;right:100%;top:30%;transform:none;flex-direction:column;margin-right:2px}
+.sti{display:flex;align-items:center;background:rgba(18,10,26,.88);border:2px solid var(--c,#fff);border-radius:4px;padding:1px 4px 1px 1px;box-shadow:2px 2px 0 #000}
+.sti img{width:18px;height:18px}.sti b{font:9px var(--px);color:#fff;margin-left:2px}
+.stfx.art .sx{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+.stfx.art .sx img{width:18px;height:18px}
+.sx.burn{bottom:16%}.sx.burn img{width:22px!important;height:22px!important;animation:sfFlick .3s steps(2) infinite alternate}.sx.burn img:nth-child(2){animation-delay:.15s;margin-top:-8px}
+.sx.frz{top:12%;width:90%;justify-content:space-between}.sx.frz img{animation:amTw 1.4s steps(3) infinite}
+.sx.zz{top:0;left:70%!important}.sx.zz img{animation:artZ 1.6s steps(4) infinite}.sx.zz img:nth-child(2){animation-delay:.8s;width:13px!important;height:13px!important}
+.sx.orb{top:-2%;width:60px;height:20px}.sx.orb img{position:absolute;left:50%;top:0;animation:artOrb 1s steps(8) infinite}.sx.orb img:nth-child(2){animation-delay:-.33s}.sx.orb img:nth-child(3){animation-delay:-.66s}
+.sx.pois{bottom:30%;width:50%;height:40%}.sx.pois i{position:absolute;bottom:0;width:6px;height:6px;background:#b070ff;border:1px solid #2a0a3a;animation:amUp 1.6s steps(6) infinite}.sx.pois i:nth-child(1){left:10%}.sx.pois i:nth-child(2){left:50%;animation-delay:.5s}.sx.pois i:nth-child(3){left:85%;animation-delay:1s}
+@keyframes artZ{0%{transform:translate(0,0);opacity:0}25%{opacity:1}100%{transform:translate(14px,-30px);opacity:0}}
+@keyframes artOrb{0%{transform:translate(-30px,0) scale(1)}25%{transform:translate(-9px,5px) scale(1.2)}50%{transform:translate(12px,0) scale(1)}75%{transform:translate(-9px,-5px) scale(.7)}100%{transform:translate(-30px,0) scale(1)}}
+.st-freeze>img{filter:saturate(.3) brightness(1.15) sepia(.5) hue-rotate(160deg) drop-shadow(0 0 6px #6ad5ff)!important}
+.st-poison>img{filter:sepia(.4) hue-rotate(220deg) saturate(1.4) drop-shadow(0 0 6px #a05aff)!important}
+.st-sleep>img{filter:brightness(.8) drop-shadow(4px 4px 0 rgba(0,0,0,.45))!important}
+.st-burn>img{filter:drop-shadow(0 0 8px #ff6a1a)!important}
+/* panel & tingkap: kemas */
+#panel{border-radius:10px}
+.opt{border-radius:6px;border-width:2px}.cmd{border-radius:6px}
+.wb,.wa,.wmenu,.popen{touch-action:none}
+.ffbar{height:8px;margin-top:6px;background:#300;border:2px solid #000;border-radius:3px;overflow:hidden}.ffbar i{display:block;height:100%;background:linear-gradient(90deg,#ff3a4a,#ff9a4a)}
+.ffe{display:flex;flex-direction:column;justify-content:center}
+.maze i:not(.fog){background:var(--mzt,#1a1a3a) center/100% 100%;image-rendering:pixelated}.maze i.me{box-shadow:inset 0 0 0 3px #ffe24a}
+html.ls .ffc{display:grid!important;grid-template-columns:1fr 1fr;grid-auto-rows:min-content;align-content:center;column-gap:2px}
+html.ls .ffc .cmd{flex-direction:column;align-items:flex-start;gap:0;padding:3px 4px 3px 18px}
+html.ls .ffc .cmd span{max-width:100%}html.ls .ffc .cmd small{font-size:9px}
+html.ls #bwin.ff.items .ffc{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+html.ls #title h1{font-size:24px;line-height:1.15;margin:0}html.ls #title .ln{font-size:12px;margin:0}html.ls #tparty{margin:2px 0}html.ls #tparty img{height:15vh}
+html.ls #title .btn{min-height:36px;padding:6px 12px}html.ls #title .btns{margin-top:4px}html.ls #title .press{display:none}
+html.ls #panel:has(.mzw){left:50%!important;right:auto!important;transform:translate(-50%,-48%)!important;width:min(700px,96%)!important}
+html.ls .mzw{grid-template-columns:auto minmax(0,1fr)!important;gap:10px}
+html.ls .maze{height:calc(100dvh - 132px);width:auto}
+html.ls .mzs .hpline{font-size:12px}html.ls .dpad{grid-template-columns:repeat(3,42px);gap:3px;margin:4px 0}html.ls .dpad .cmd{min-height:38px;font-size:16px}html.ls .mzs .hint{font-size:11px;margin:2px 0}
+/* art v11: status FX imgs never inherit sprite size */
+#foe .stfx.art img,#cast .stfx.art img{height:18px;width:18px;max-height:none}
+#foe .stfx.art .sx.burn img,#cast .stfx.art .sx.burn img{height:22px!important;width:22px!important}
+#foe .stfx.art .sx.zz img:nth-child(2){width:13px!important;height:13px!important}
+@keyframes artBub{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-40px);opacity:0}}
+.sx.pois i{animation:artBub 1.6s steps(6) infinite!important}
+#cast .ch .stfx.art img,#cast .ch .sti img{height:18px!important;width:18px!important;max-width:none}
 </style>
 </head>
 <body>
@@ -709,6 +890,19 @@ Object.assign(BGS,{
   for(let i=0;i<22;i++){const a=r()*156,b=r()>.5?2:24;R(a,b,3,6,['#ff4a5a','#4aa0ff','#6dff8a','#ffd84a','#c07aff'][i%5]);R(a,b,3,1,'#fff')}
   R(0,62,160,28,'#3a2214');R(20,50,120,14,'#8a5a32');R(20,48,120,3,'#c08a50');disk(40,46,4,'#ffd84a');disk(120,46,3,'#6ad5ff');R(70,40,6,8,'#ff4a5a');R(84,42,5,6,'#6dff8a')}
 });
+/* ---- art v11: raksasa bertema Gate (asli) ---- */
+Object.assign(TPL,{
+ goblin:["........","........","........","....kkkk","...khhhh","..khhhhh","k.khhhhh","kgkggggg","kggkgggg",".kggwegg","..kgeegg","..kggggg","...kgmwm","....kkkk","...kooob","..kgooob",".kgkooob","..k.kbbb","....kgk.","...kkkk."],
+ rat:["........","........","........","........",".kkk....","kpbbk...","kpbbbkkk",".kbbbbbb","..kbbbbb","..kbwebb","..kbeebb","...kbbbb","w..kbbbn",".ww.kbbk","...kbbbb","..kbbwww","..kbbwww","..kbbbww","...kpkkk","..kkk..."],
+ ghost:["........","........","....kkkk","...kgggg","..kgwggg",".kgwgggg",".kgggggg","kggggggg","kggeeggg","kggeeggg","kggggggg","kgggggmm","kggggggm","kggggggg","kggggggg",".kgggggg",".kgggggg","..kgkggk","...k.kg.","......k."],
+ zombie:["..k..k..",".khkkhk.",".khhhhhk","khhhhhhh","khshhshh","khssssss","ksssssss","kssewsss","kssewsss","kspsssss",".ksssmmm","..ksmkmk","...kkkkk","kk.kwwot","ssk.kwwt","kk.kwwwt","...kwwkw","...kbbbb","...kbbk.","..kkkk.."],
+ imp:["........","........","n.......","nk...kkk",".nk.ksss","..nkssss","...kssss","...ksyes","k..ksyys","ak.kssss","aak.kmwm","aaak.kkk","aaakkooo",".aakssoo","..ksksoo","...k.soo","....kssk","....ksk.","...kssk.","...kkk.."],
+ crab:["........","........",".kk.....","kaak....","kaaak...","k.kak...",".kkak.kk","...ak.we","...kakkk","....kaaa","..kkaaaa",".kaaaaaa","kaawaaaa","kaaaaaaa","kaaaaaam",".kaaaaaa","..kkkkkk",".k.k.k..","k.k.k...","........"],
+ jelly:["........","........","........",".....kkk","...kkggg","..kggggg",".kgwgggg",".kgwgggg","kggggggg","kggegggg","kggggggm","kkkkkkkk",".nk.nk.n",".n..n..n","..n..n.n",".n..n..n","..n..n.n",".n...n..","..n...n.","........"],
+ kraken:["........","....kkkk","...kgggg","..kggwgg",".kgggwgg",".kgggggg","kggggggg","kgggyegg","kgggyygg","kggggggg",".kgggggg","..kggkgg",".kggkggk","kggkggkg","kgkggkgg","kgkgkggk","kgkgkgk.",".kgk.kgk","kgk..kg.",".k....k."]
+});
+TPL.siren=[...TPL.f_wavy.slice(0,16),"...kgggg","....kggg","...kgkkg","..kgk..k"];
+TPL.harpy=[...TPL.f_twin.slice(0,13),"gkhhkooa","ggkhkooo","gggkkooo","gggggkoo",".gggk.kk","..gk.yk.","....yky."];
 
 /* ================= WATAK ================= */
 const TRAITS={kuasa:['Kuasa','#ff8a5c'],akal:['Akal','#7fb8ff'],hati:['Hati','#ff7ab8'],laju:['Laju','#6dff8a'],tuah:['Tuah','#ffe24a']};
@@ -859,7 +1053,7 @@ const SC={
   then:{type:'next',to:'town'}},
  world:{title:'PETA DUNIA',bg:'town',cast:['p'],party:P3,lines:[],then:{type:'hub',v:'map'}},
  town:{title:'BANDAR ELDORIA',bg:'town',cast:['p','dewi','mira','lendir'],party:P3,lines:[],then:{type:'hub'}},
- hunt:{title:'HUNTING GATE',bg:'gE',cast:['p','mira','lendir'],party:P3,lines:[],then:{type:'run'}},
+ hunt:{title:'HUNTING GATE',bg:'gE',cast:['p','mira','lendir'],party:P3,lines:[],then:{type:'next',to:'town'}},/* legasi: save lama di sini dibawa balik ke bandar */
  /* --- MISI 1: CRYSTAL CAVE --- */
  s4:{title:'EP.3 · [C] CRYSTAL CAVE',bg:'cave',cast:['p','mira','dewi','lendir'],party:P3,lines:[
   L('n','Gate biru terang terbuka di kaki bukit. Di dalamnya, Kunci Kristal — kunci kepada Red Gate istana Demon Lord.'),
@@ -915,7 +1109,8 @@ const SC={
   L('gaban','Lesen Gate rank B diluluskan! Hadiah juara: 300 Gold dan Tiket Gacha.','♥')],
   then:{type:'next',to:'town'}},
  /* --- MISI 3: PERPUSTAKAAN --- */
- l1:{title:'EP.5 · [B] PERPUSTAKAAN TENGGELAM',bg:'library',cast:['p','syl','rai','mira'],party:P3,lines:[
+ l1m:{title:'EP.5 · [B] PERPUSTAKAAN TENGGELAM',bg:'library',cast:['p','syl','rai','mira'],party:P3,lines:[
+  L('n',S=>S.flags.fv==='skip'?'(Di belakang kau, Kampung Shiokaze masih sunyi. Bau stokin basah ikut angin. Rasa bersalah sikit.)':'(Air tasik jernih semula. Dari jauh, Namazu-sama melambai dengan misai.)'),
   L('n','Gate ungu terbuka di dasar tasik. Di dalamnya, perpustakaan raksasa — rak buku setinggi menara, ikan berenang antara halaman.'),
   L('syl','Bernafas biasa je. Sihir perpustakaan ni bagi oksigen. ...Rasanya.','♥'),
   L('rai','"RASANYA"?!','#'),
@@ -954,9 +1149,12 @@ const SC={
    {q:'Sylvie, berapa umur kau sebenarnya?',a:[L('syl','Tiga ratus empat belas tahun. Masih muda untuk elf!','♥'),L('syl','Aku pernah jumpa Kuroha masa dia mula-mula sampai. Dia suka teh bunga... dan sangat, sangat kesunyian.','...')]},
    {q:'Puru, kau boleh berubah jadi manusia tak?',a:[L('lendir','Blup...?','?'),L('n','Puru cuba sekuat hati. Dia berubah jadi... slime berbentuk {fav}.'),L('rai','...Itu bukan manusia.','...')]},
    {req:'chuuni',q:'Aurelia-sama, mesti ada plot twist kan?',a:[L('dewi','...Macam mana kau tahu?!','!'),L('p','Sebab aku dah tengok 300 anime macam ni.','...')]},
+   {q:'Luna, kau ingat lagi Kampung Shiokaze?',a:[L('mira',S=>S.flags.fv==='skip'?'Kita tinggalkan diorang... Aku harap ada hunter lain tolong. Stokin tu masih menghantui mimpi aku.':'Ingat! Namazu-sama hantar surat tadi — ditulis guna misai. Dia kata "terima kasih, datang lagi bawa onigiri".','...')]},
+   {q:'Raiden, apa benda paling kau takut?',a:[L('rai','Aku tak takut apa-apa.','#'),L('rai','...Kecuali ramen Chef Tanaka versi "pedas tahap neraka". Aku nampak abang aku masa makan tu.','...')]},
    {q:'Korang nak buat apa lepas semua ni selesai?',a:[L('mira','Buka kedai makan! Tapi aku jaga kaunter — aku tak boleh hantar order, nanti sesat.','♥'),L('dewi','Aku nak jadi tukang rasa. Rasa semua menu. Setiap hari.','♥'),L('rai','...Aku jadi pengawal kedai. Bukan sebab aku nak. Sebab korang lemah.','#')]}]}},
  /* --- MISI 4: MENARA LANGIT --- */
- k1:{title:'EP.7 · [A] MENARA LANGIT',bg:'tower',cast:['p','rai','syl','lendir'],party:P3,lines:[
+ k1m:{title:'EP.7 · [A] MENARA LANGIT',bg:'tower',cast:['p','rai','syl','lendir'],party:P3,lines:[
+  L('n',S=>S.flags.ac==='pass'?'[SISTEM] Lesen Terbang PENUH disahkan. Pintu tangga menara terbuka sambil main lagu kemenangan.':S.flags.ac==='trial'?'[SISTEM] Lesen Terbang PERCUBAAN. Dari bawah, Headmaster Grimwald menjerit: "JANGAN JATUH! BORANG INSURANS BELUM SIAP!"':'Kau panjat dinding menara tanpa lesen. Tangan kebas, kaki menggigil, tapi kau sampai juga ke tangga pertama.'),
   L('n','Menara Langit menembusi awan. Angin di atas sini cukup kuat untuk terbangkan Puru.'),
   L('lendir','BLUUUP—!','!'),
   L('rai','Aku tangkap dia! ...Kenapa dia melekit?!','#'),
@@ -1008,7 +1206,9 @@ const SC={
   L('n',S=>S.flags.dewi==='angry'?'(Kuroha tak percaya pada party yang berpecah. Kalau kau maafkan Aurelia dulu, mungkin lain ceritanya.)':'(Petua: perlukan Hati 10 untuk Kuroha percaya. Kitab Hati di kedai boleh bantu.)')],
   then:{type:'next',to:'s7'}},
  s7:{title:'EP.8 · [S] BOSS · DEMON LORD KUROHA',bg:'castle',cast:['p','mira','dewi'],party:P3,lines:[
-  L('noir','Tunjukkan kekuatan pahlawan ke-47!','#','dark')],
+  L('noir','Tunjukkan kekuatan pahlawan ke-47!','#','dark'),
+  L('mira',S=>S.flags.lunadip?'Dengan Diploma Arcanum ni, bola api aku takkan sesat lagi! Bersedia, Kuroha!':'Bola api aku mungkin sesat... tapi aku takkan lari! Bersedia, Kuroha!','#','fire'),
+  L('n',S=>S.flags.fv==='peace'||S.flags.fv==='win'?'(Dalam poket kau, sisik emas pemberian Namazu-sama bergetar hangat. Kampung Shiokaze sedang berdoa untuk kau.)':'(Kau tarik nafas dalam-dalam. Ini dia.)')],
   then:{type:'battle',foe:'noir',to:'s8',win:[L('n','Mahkota Kuroha jatuh berdenting. Dia berlutut, nafas tercungap.'),L('noir','...Habis tu. Buat la apa kau nak buat.','...')]}},
  s8:{title:'EP.9 · AFTERMATH',bg:'castle',cast:['p','mira','dewi','noir'],party:P3,lines:[
   L('dewi','{n}... keputusan akhir di tangan kau.')],
@@ -1077,6 +1277,302 @@ const ENDS={
  balik:{t:'Wake Up, Senpai',bg:'city',cast:['p','lendir'],x:'Kau terjaga di wad hospital. Mak kau menangis. Doktor kata kau koma tiga hari. Semua cuma mimpi... sampai kau seluk poket, dan sesuatu yang lembik berbisik: "Blup!"',tag:'SECRET ENDING'},
  gelap:{t:'The New Demon Lord',bg:'castle',cast:['p','noir'],x:'Kau duduk di takhta tulang naga. Kuroha tersenyum sinis: "Selamat datang ke kitaran." Jauh di bandar, kerajaan sudah mula upacara memanggil pahlawan seterusnya...',tag:'DARK ENDING'}
 };
+/* ================= ARKA BAHARU (ejen cerita) =================
+   A) EP.5 Kampung Nelayan Shiokaze disumpah — masuk dari misi utama Tasik (SC.l1), sambung ke l1m (perpustakaan asal).
+   B) EP.7 Akademi Sihir Arcanum (ujian 3 peringkat) — masuk dari misi utama Menara (SC.k1), sambung ke k1m (menara asal).
+   Kedua-dua arka boleh dilangkau (pilihan "abaikan"), dan kalau kalah boss / keluar maze, masuk semula dari misi utama
+   akan sambung dari titik semak (flag fvs / acs). Tiada medan 'ch' di sini supaya kemajuan bab tak berubah. */
+Object.assign(NPC,{
+ sencho:{name:'Sencho Umihiko',tpl:'elder',pal:{h:'#d8d8d8',s:'#c08a5a',o:'#2a5a8a',a:'#ffd84a',b:'#1a2a4a'}},
+ namazu:{name:'Namazu-sama',tpl:'slime',pal:{g:'#8a7a4a',e:'#ffe066'}},
+ sera:{name:'Seraphine',tpl:'f_hime',pal:{h:'#f0f0ff',s:'#ffe0c8',o:'#3a2a7a',a:'#ffd84a',b:'#1a1440',f:'#6a5aff',y:'#ffd84a'}},
+ prof:{name:'Headmaster Grimwald',tpl:'elder',pal:{h:'#b8a8ff',s:'#e8c8a8',o:'#4a2a8a',a:'#ffd84a',b:'#2a1450'}}
+});
+Object.assign(FOES,{
+ namazu:{name:'Namazu-sama',tpl:'slime',pal:{g:'#8a7a4a',e:'#ffe066'},hp:300,atk:16,exp:130,gold:60,move:'Tidal Slash'},
+ exgolem:{name:'Golem Ujian Mk-II',tpl:'golem',pal:{r:'#6a5a9a',c:'#ffd84a',e:'#ff4040'},hp:400,atk:20,exp:200,gold:90,move:'Pebble Punch'}
+});
+const fvDone=S=>S.flags.fv==='peace'||S.flags.fv==='win';
+const acRes=S=>(S.flags.acw>=2||S.flags.acp==='save')?'pass':'trial';
+Object.assign(SC,{
+ /* ---------- ARKA A: KAMPUNG SHIOKAZE ---------- */
+ l1:{title:'EP.5 · TASIK TENGGELAM',bg:'port',cast:['p','syl','rai','mira'],party:P3,lines:[
+  L('n','Kau sampai di tebing Tasik Tenggelam. Gate ungu berdenyut di dasar air... dan bau dia macam ikan masin.'),
+  L('n','Di tepi tasik ada kampung nelayan kecil — Kampung Shiokaze. Bendera kuning berkibar: tanda kecemasan.'),
+  L('syl','Hmm. Dakwat dari perpustakaan aku dah bocor ke tasik. Mungkin sebab tu kampung tu kelam-kabut.','...'),
+  L('rai','Bukan urusan kita. Gate dah depan mata.','#'),
+  L('mira','Tapi bendera kuning tu... macam dia panggil kita!','?')],
+  then:{type:'choice',opts:[
+   {t:S=>fvDone(S)?'Kampung dah aman. Terus selam ke Gate perpustakaan!':S.flags.fvs?'Balik ke Kampung Shiokaze — selesaikan hal Namazu-sama':'Singgah tolong Kampung Shiokaze dulu',to:S=>fvDone(S)?'l1m':S.flags.fvs?'fv4':'fv1'},
+   {t:S=>fvDone(S)?'Terus ke Gate (Raiden dah tak sabar)':'Abaikan kampung — terus ke Gate (Raiden setuju)',e:{kuasa:1},to:S=>{if(!fvDone(S))S.flags.fv='skip';return 'l1m'},r:[L('rai','Akhirnya ada orang faham keutamaan.','#'),L('mira','...Kejam la korang berdua.','...')]}]}},
+ fv1:{title:'EP.5 · KAMPUNG SHIOKAZE',bg:'port',cast:['p','mira','rai','chef','sencho'],party:P3,lines:[
+  L('n','Kampung Shiokaze. Bot-bot nelayan terbalik di pantai. Jala tergantung kosong. Semua orang muram.'),
+  L('chef','Oi! {n}! Kau pun sampai sini?','!'),
+  L('chef','Kedai ramen aku kehabisan ikan bilis. Tanpa dashi ikan, ramen aku cuma... air panas berminyak. MEMALUKAN.','#'),
+  L('sencho','Aku Sencho Umihiko, ketua kampung. Sejak sebulan lepas, setiap ikan yang kami tangkap... bertukar jadi STOKIN.','...'),
+  L('p','Stokin?','?'),
+  L('sencho','Stokin basah. Kadang-kadang sebelah je. Tak pernah sepasang.','#'),
+  L('rai','...Ini sumpahan paling bodoh aku pernah dengar.','...'),
+  L('mira','Atau paling MENAKUTKAN! Bayangkan makan sushi stokin!','!'),
+  L('sencho','Orang tua-tua kata ini sumpahan Namazu-sama, penjaga tasik. Tapi sebelum aku cerita lebih — aku nak pastikan kau hunter betul, bukan penipu dari bandar.'),
+  L('sencho','KUIZ NELAYAN! Tiga soalan. Jawab dua betul, aku percaya kau.','!')],
+  then:{type:'quiz',title:'Kuiz Nelayan Sencho',to:'fv2',pool:'fish',n:3,done:s=>{S.flags.fq=s;if(s>=2){giveItem('potion',2);return[L('sencho','Hah! Kau faham air. Aku percaya kau. Ambil ni — potion "bau ikan" buatan kampung.','♥')]}return[L('sencho','Hmm... hunter bandar memang tak tahu beza ikan keli dengan ikan kekek.','...'),L('chef','Takpe, Sencho. Budak ni pelanggan tetap ramen aku. Dia orang baik.','♥')]}}},
+ fv2:{title:'EP.5 · KAMPUNG SHIOKAZE',bg:'port',cast:['p','sencho','chef','mira','rai'],party:P3,lines:[
+  L('sencho','Ada tiga petunjuk. Satu: kuil Namazu-sama dalam gua tebing dah lama tak dijaga.'),
+  L('sencho','Dua: budak-budak kampung kata mereka nampak "lembaga bermisai panjang" waktu malam.'),
+  L('chef','Tiga: aku perasan stokin-stokin ni semua... bau dakwat. Hidung chef tak pernah tipu.','!'),
+  L('mira','Kita siasat yang mana dulu?','?')],
+  then:{type:'choice',opts:[
+   {t:'Masuk gua kuil waktu malam',e:{akal:1},f:{fvs:1,fvr:'shrine'},to:'fv3a'},
+   {t:'Lepak dengan budak-budak kampung, dengar cerita',e:{hati:1},f:{fvs:1,fvr:'kids'},to:'fv3b'},
+   {t:'Pergi memancing dengan Chef Tanaka',e:{kuasa:1},f:{fvs:1,fvr:'fish'},to:'fv3c'}]}},
+ fv3a:{title:'EP.5 · GUA KUIL TEBING',bg:'cave',cast:['p','mira','rai'],party:P3,lines:[
+  L('n','Gua tebing gelap dan lembap. Dinding penuh lukisan purba — ikan keli bermisai sedang... makan onigiri?'),
+  L('mira','Aku pegang lampu. Kalau aku sesat, JANGAN tinggalkan aku!','#'),
+  L('rai','Kau yang pegang lampu. Kalau kau sesat, KAMI yang sesat.','...')],
+  then:{type:'maze',t:2,to:'fv3a2'}},
+ fv3a2:{title:'EP.5 · ALTAR NAMAZU',bg:'cave',cast:['p','mira','rai'],party:P3,lines:[
+  L('n','Di hujung gua ada altar kecil penuh sawang. Pinggan persembahan kosong — dan sepucuk surat lama.'),
+  L('n','"Kepada penduduk Shiokaze. Dah 40 tahun aku tak dapat onigiri. Aku MERAJUK. — N."'),
+  L('p','Dewa tasik... merajuk sebab tak dapat onigiri?','...'),
+  L('rai','Dunia ni memang tak masuk akal.','#'),
+  L('n','[SISTEM] Kau jumpa 1 Ether bawah altar. Persembahan lama... rasanya tak apa ambil.','!')],
+  then:{type:'next',to:'fv4',give:{ether:1}}},
+ fv3b:{title:'EP.5 · UNGGUN API KAMPUNG',bg:'camp',cast:['p','mira','kiko','lendir'],party:P3,lines:[
+  L('kiko','Abang hunter! Kakak ahli sihir! Aku Kiko! Nenek aku tinggal kat sini.','!'),
+  L('kiko','Malam semalam aku nampak ikan keli SEBESAR RUMAH. Dia menangis sambil kunyah stokin.','!'),
+  L('mira','Menangis?','?'),
+  L('kiko','Dia cakap "tiada siapa ingat hari jadi aku". Lepas tu dia hembus buih bentuk hati patah.','...')],
+  then:{type:'ask',title:'Sembang dengan Budak Kampung',to:'fv4',items:[
+   {q:'Kiko, kau buat apa kat kampung ni?',a:[L('kiko','Cuti sekolah! Nenek suruh aku jaga bot. Tapi bot tu dah jadi rumah ketam.','#'),L('kiko','Ketam tu bayar sewa guna kulit kerang. Aku dah kaya.','♥')]},
+   {q:'Bila hari jadi Namazu-sama?',a:[L('kiko','Nenek kata dulu ada Festival Tasik setiap bulan purnama — untuk Namazu-sama. Dah 40 tahun tak buat.'),L('kiko','Sebab semua orang sibuk main telefon kristal.','...'),L('n','[PETUNJUK] Namazu-sama rindukan festival dan persembahan.','!')]},
+   {q:'Kenapa stokin? Kenapa bukan benda lain?',a:[L('kiko','Nenek kata Namazu-sama pernah tersangkut dalam ampaian kain masa banjir. Trauma.'),L('mira','...Itu sebenarnya masuk akal.','...')]},
+   {q:'Kiko, kau tak takut ke?',a:[L('kiko','Takut! Tapi Namazu-sama pernah selamatkan atuk aku masa ribut. Dia baik... cuma kuat merajuk.','♥'),L('mira','Macam seseorang yang aku kenal.','...'),L('rai','Jangan pandang aku.','#')]},
+   {q:'Puru, kau faham bahasa ikan?',a:[L('lendir','Blup blup!','♥'),L('n','Puru buat buih bentuk hati. Budak-budak kampung tepuk tangan. Puru bangga.')]},
+   {q:'Kiko, kau ada skor tinggi mini game tak?',a:[L('kiko','Mestilah! Datang kedai mini game aku kat Eldoria nanti. Aku kalahkan kau!','!'),L('p','Cabaran diterima.','#')]}]}},
+ fv3c:{title:'EP.5 · JETI SHIOKAZE',bg:'port',cast:['p','chef','rai'],party:P3,lines:[
+  L('chef','Memancing ialah seni. Sabar. Tenang. Macam masak kuah ramen 18 jam.'),
+  L('n','Sejam berlalu. Raiden dah tertidur sambil duduk.'),
+  L('n','Tiba-tiba — joran kau melentur macam nak patah!','!'),
+  L('chef','TARIK! TARIK!','!')],
+  then:{type:'choice',to:'fv4',opts:[
+   {t:'Tarik sekuat hati!',e:{kuasa:1},r:[L('p','HYAAAH!','#'),L('n','Kau tarik... dan naik seekor STOKIN gergasi. Berbau dakwat ungu. Ada tulisan: "PULANGKAN ONIGIRI AKU".'),L('chef','Dakwat ni dari Gate perpustakaan! Dan... siapa tulis nota dalam stokin?!','!')]},
+   {t:'Lepaskan tali perlahan-lahan',e:{akal:1},r:[L('n','Tali kendur. Dari dalam air, suara garau berbisik: "...terima kasih sebab tak paksa. Semua orang dah lupa aku."','...'),L('chef','Kau dengar tu?','?')]},
+   {req:'deredere',t:'Bisik pada joran: "Kau okey ke kat bawah tu?"',e:{hati:2},r:[L('n','Air beralun lembut. Satu buih naik dan pecah: "...Kau orang pertama tanya aku okey dalam 40 tahun."','♥'),L('rai','(terjaga) Apa? Siapa menangis?','?')]}]}},
+ fv4:{title:'EP.5 · MALAM BULAN PURNAMA',bg:'port',cast:['p','namazu','mira','rai','sencho'],party:P3,lines:[
+  L('n','Malam bulan purnama. Air tasik bergelora. Seekor ikan keli gergasi bermisai emas timbul — sebesar rumah dua tingkat.','!'),
+  L('namazu','SIAPA BERANI KACAU TIDUR AKU?!','#'),
+  L('sencho','N-Namazu-sama! Tolong hentikan sumpahan stokin!'),
+  L('namazu','EMPAT PULUH TAHUN! Tiada onigiri. Tiada festival. Tiada "selamat hari jadi". Lepas tu dakwat busuk dari perpustakaan masuk insang aku!','#'),
+  L('namazu','Jadi aku sumpah semua ikan jadi stokin. BIAR KORANG RASA!','#'),
+  L('n',S=>({shrine:'(Kau ingat surat di altar: dia merajuk sebab onigiri.)',kids:'(Kau ingat cerita Kiko: dia rindukan Festival Tasik.)',fish:'(Kau ingat suara dari tasik tadi — dia sebenarnya penat dan sunyi.)'})[S.flags.fvr]||'(Ikan keli itu nampak marah... dan sedih.)')],
+  then:{type:'choice',opts:[
+   {t:'Cabut senjata: "Sumpahan mesti dihentikan!"',e:{kuasa:1},to:'fv5'},
+   {req:{hati:6},t:'Hulur onigiri & ucap "Selamat hari jadi, Namazu-sama"',e:{hati:2},f:{fv:'peace'},to:'fv6p',r:[L('namazu','...O-onigiri? Untuk AKU?','!'),L('namazu','UWAAAAAH! Inilah yang aku tunggu 40 tahun!','♥'),L('n','Namazu-sama menangis air mata sebesar tempayan. Separuh kampung basah.')]},
+   {t:'Cabar dia bertanding teka-teki',e:{akal:1},to:'fvq'}]}},
+ fvq:{title:'EP.5 · TEKA-TEKI NAMAZU',bg:'port',cast:['p','namazu','mira'],party:P3,lines:[
+  L('namazu','Teka-teki? HOHOHO! Empat ratus tahun aku duduk dasar tasik, tiada siapa ajak aku main!','♥'),
+  L('namazu','Jawab dua daripada tiga — aku dengar cakap kau. Salah... aku tampar dengan misai.','#')],
+  then:{type:'quiz',title:'Teka-teki Namazu-sama',to:'fvq2',pool:'namazu',n:3,done:s=>{S.flags.nq=s;return s>=2?[L('namazu','...Kau bijak. Aku suka kau. Tak ramai manusia boleh kalahkan aku.','♥')]:[L('namazu','SALAH! MISAI SLAP!','#'),L('n','Misai gergasi menampar kau sampai berpusing tiga kali.')]}}},
+ fvq2:{title:'EP.5 · TEKA-TEKI NAMAZU',bg:'port',cast:['p','namazu','mira'],party:P3,lines:[
+  L('n',S=>S.flags.nq>=2?'Namazu-sama tersenyum lebar. Misainya bergoyang gembira.':'Namazu-sama mengamuk! Air tasik mula berpusing!')],
+  then:{type:'choice',opts:[
+   {t:S=>S.flags.nq>=2?'"Jadi... boleh hentikan sumpahan?"':'"Okey okey! Kita lawan je la!"',to:S=>{if(S.flags.nq>=2){S.flags.fv='peace';return 'fv6p'}return 'fv5'}}]}},
+ fv5:{title:'EP.5 · BOSS · NAMAZU-SAMA',bg:'port',cast:['p','namazu','mira','rai'],party:P3,lines:[
+  L('n','[SISTEM] Boss: Namazu-sama, Penjaga Tasik. Awas — misai dia boleh BEKUKAN kau!','!')],
+  then:{type:'battle',foe:'namazu',to:'fv6w',win:[L('n','Namazu-sama terbalik, perut putih ke atas.'),L('namazu','Okey okey! Aku menyerah! Aku... aku cuma nak onigiri...','...')]}},
+ fv6w:{title:'EP.5 · KAMPUNG SHIOKAZE',bg:'port',cast:['p','namazu','sencho','mira','rai'],party:P3,lines:[
+  L('sencho','Namazu-sama... maafkan kami. Kami yang lupa.','...'),
+  L('namazu','Hmph. Kau semua nak buat apa dengan aku sekarang?','#')],
+  then:{type:'choice',to:'fv7',opts:[
+   {t:'Paksa dia tarik balik sumpahan & bayar ganti rugi',e:{kuasa:1},gold:60,f:{fv:'win'},r:[L('namazu','Ambil la duit syiling dasar tasik ni! Aku tarik balik sumpahan!','#'),L('n','Semua stokin di kampung bertukar semula jadi ikan. Termasuk yang dalam almari Sencho.'),L('mira','Kenapa ada ikan dalam almari Sencho?','?')]},
+   {t:'Maafkan dia & ajak kampung buat festival semula',e:{hati:1},f:{fv:'win',fvf:1},r:[L('namazu','F-festival? Untuk aku? Lepas aku sumpah korang?','!'),L('sencho','Setiap bulan purnama. Aku janji.','♥'),L('n','Sumpahan terangkat. Ikan melompat gembira di seluruh tasik.')]}]}},
+ fv6p:{title:'EP.5 · KAMPUNG SHIOKAZE',bg:'port',cast:['p','namazu','sencho','mira','chef'],party:P3,lines:[
+  L('n','Sumpahan terangkat. Stokin-stokin di seluruh kampung bertukar semula jadi ikan — dan melompat balik ke tasik.'),
+  L('namazu','Manusia dari dunia lain... kau ingatkan aku rasa disayangi. Aku nak bagi kau sesuatu.','♥')],
+  then:{type:'choice',to:'fv7',opts:[
+   {t:'Terima berkat Namazu-sama (sisik emas)',e:{tuah:1},xp:150,give:{ether:2},f:{fvf:1},r:[L('namazu','Sisik emas aku. Simpan. Bila kau dalam bahaya, ia akan bergetar.','♥'),L('n','[SISTEM] +150 EXP. Sisik Emas Namazu disimpan dalam poket.','!')]},
+   {t:'Minta dia sedut dakwat busuk dari Gate perpustakaan',e:{akal:1},xp:100,give:{hipot:1},f:{fvf:1,clean:1},r:[L('namazu','SLUUUURP! Bleh. Dakwat ni rasa macam kertas peperiksaan.','#'),L('syl','Perpustakaan aku... dah tak berbau! Terima kasih, Namazu-sama!','♥')]}]}},
+ fv7:{title:'EP.5 · FESTIVAL TASIK',bg:'festival',cast:['p','sencho','chef','mira','rai','syl'],party:P3,lines:[
+  L('n',S=>S.flags.fvf?'Malam itu, Festival Tasik diadakan semula — kali pertama dalam 40 tahun. Tanglung terapung atas air, onigiri bertimbun.':'Malam itu kampung berpesta dengan ikan bakar — ikan betul, bukan stokin. Sencho menangis sambil makan.'),
+  L('chef','Dashi ikan bilis segar! Ramen aku HIDUP SEMULA!','♥'),
+  L('n','[SISTEM] Kampung Shiokaze selamat! Chef Tanaka janji bagi diskaun... dalam hati je.','!')],
+  then:{type:'ask',title:'Sembang Malam Ikan Bakar',to:'l1m',items:[
+   {q:'Chef Tanaka, apa rahsia ramen kau?',a:[L('chef','Rahsia? Kuah 18 jam, mi tarik tangan... dan aku menangis sikit masa masak. Garam semula jadi.','♥'),L('rai','...Aku tak nak makan ramen tu lagi.','#')]},
+   {q:'Sencho, kenapa kampung berhenti buat festival?',a:[L('sencho','Anak muda semua pindah ke Eldoria jadi hunter. Tinggal orang tua. Kami... lupa.','...'),L('sencho','Mulai hari ini, setiap bulan purnama, onigiri untuk Namazu-sama. Aku janji.','♥')]},
+   {q:'Namazu-sama, berapa umur kau sebenarnya?',a:[L('namazu','Empat ratus dua belas. Masih muda untuk ikan keli!','♥'),L('namazu','Aku kenal Kuroha masa dia budak lagi. Dia selalu baling roti untuk aku. Budak yang baik... dulu.','...')]},
+   {q:'Raiden, kau pandai memancing tak?',a:[L('rai','Aku tangkap ikan guna petir. Lagi cepat.','#'),L('chef','ITU HARAM, RAIDEN. Ikan tu jadi ikan bakar sebelum sampai dapur!','#')]},
+   {q:'Luna, kenapa muka kau pucat?',a:[L('mira','Aku... tersesat dalam kampung ni TIGA kali hari ni. Kampung ni ada LIMA rumah je!','#'),L('mira','Tapi tiap kali sesat, {n} jumpa aku balik. ...Terima kasih.','♥')]},
+   {q:'Sylvie, dakwat tu dari perpustakaan kau kan?',a:[L('syl','Ya... Archivist Lich tumpahkan Dakwat Terlarang. Dia makin kuat. Kita kena hentikan dia sebelum seluruh tasik jadi hitam.','...')]},
+   {q:'Puru, kau makan stokin ke tadi?',a:[L('lendir','Blup...','...'),L('n','Puru meludah keluar sebelah stokin. Tiada siapa tanya lagi.')]},
+   {req:'chuuni',q:'Namazu-sama, kau ada kuasa kegelapan tersegel?',a:[L('namazu','Aku ada... MISAI TERSEGEL. Kalau dibuka, semua orang dalam radius 10 km akan rasa GELI.','#'),L('p','LEGENDA.','!')]}]}},
+ /* ---------- ARKA B: AKADEMI SIHIR ARCANUM ---------- */
+ k1:{title:'EP.7 · KAKI MENARA LANGIT',bg:'tower',cast:['p','rai','syl','mira'],party:P3,lines:[
+  L('n','Menara Langit terapung tinggi atas awan. Batu Angin di tangan kau bergetar, tarik kau ke atas.'),
+  L('syl','Masalahnya... tangga pertama menara tu milik Akademi Sihir Arcanum. Hanya pemegang Lesen Terbang boleh naik.'),
+  L('mira','A-Akademi Arcanum?! ...Tak boleh ke kita panjat dinding je?','#'),
+  L('rai','Kenapa muka kau pucat, Luna?','?'),
+  L('mira','T-tak ada apa! Aku cuma... alah pada akademi!','#')],
+  then:{type:'choice',opts:[
+   {t:S=>S.flags.ac==='pass'||S.flags.ac==='trial'?'Lesen Terbang dah ada. Naik menara!':S.flags.acs?'Balik ke Akademi — sambung Peringkat Duel':'Daftar ujian Lesen Terbang di Akademi Arcanum',to:S=>S.flags.ac==='pass'||S.flags.ac==='trial'?'k1m':S.flags.acs?'ac4':'ac1'},
+   {t:'Panjat dinding menara guna tali (tanpa lesen)',e:{kuasa:1,laju:1},to:S=>{if(S.flags.ac!=='pass'&&S.flags.ac!=='trial')S.flags.ac='skip';return 'k1m'},r:[L('n','Kau ikat tali pada Raiden dan suruh dia lompat dulu.'),L('rai','KENAPA AKU LAGI?!','#')]}]}},
+ ac1:{title:'EP.7 · AKADEMI SIHIR ARCANUM',bg:'library',cast:['p','mira','sera','prof'],party:P3,lines:[
+  L('n','Akademi Arcanum — menara kristal ungu, buku terbang macam burung merpati, pelajar berjubah bergaduh pasal teori sihir.'),
+  L('prof','Selamat datang. Aku Headmaster Grimwald. Nak Lesen Terbang? Lulus Ujian Tiga Peringkat: Bertulis, Amali, dan Duel.'),
+  L('sera','Eh? Bukan ke ni LUNA? Pelajar yang sesat masa peperiksaan akhir... TIGA tahun berturut-turut?','♥'),
+  L('sera','Aku Seraphine Ashford. Pelajar terbaik Arcanum. Dulu sebilik dengan dia. Dia pernah sesat dalam bilik sendiri.'),
+  L('mira','Itu SEKALI je! Bilik tu ada dua pintu!','#'),
+  L('prof','Luna, kau pun boleh ambil ujian semula. Lulus, dan diploma yang kau tinggalkan dulu jadi milik kau.'),
+  L('mira','...','...')],
+  then:{type:'choice',to:'ac2',opts:[
+   {t:'"Luna, jom ambil ujian sama-sama. Aku pegang peta."',e:{hati:1},f:{acl:'join'},r:[L('mira','K-kau ni... Okey. Tapi kalau aku sesat, salah kau!','#')]},
+   {t:'"Fokus lesen je. Luna, kau tunggu luar."',e:{akal:1},f:{acl:'wait'},r:[L('mira','O-okey... aku tunggu. Jangan lama-lama.','...')]},
+   {req:{kuasa:6},t:'"Seraphine. Cakap sekali lagi pasal Luna — aku cabar kau."',e:{kuasa:1},f:{acl:'join',acr:'sera'},r:[L('sera','Hoho! Berani. Kita jumpa di Peringkat Duel.','#'),L('mira','{n}...!','♥')]}]}},
+ ac2:{title:'EP.7 · DEWAN PEPERIKSAAN',bg:'library',cast:['p','prof','lendir'],party:P3,lines:[
+  L('prof','Peringkat Satu: UJIAN BERTULIS. Empat soalan. Tiada meniru. Burung hantu aku sedang memerhati.'),
+  L('n','Seekor burung hantu bercermin mata merenung kau tanpa berkelip. Langsung. Tak. Berkelip.')],
+  then:{type:'choice',to:'ac2q',opts:[
+   {t:'Jawab dengan jujur',e:{akal:1}},
+   {t:'Sorok nota dalam badan Puru',e:{tuah:1},f:{cheat:1},r:[L('lendir','Blup!'),L('n','Puru telan kertas nota. Sekarang nota itu terapung dalam badan dia yang telus. Semua orang boleh baca.'),L('prof','Ehem.','#'),L('n','[SISTEM] Kau ditangkap meniru! Markah bertulis -1.','!')]},
+   {t:'Rasuah burung hantu dengan kerepek pisang Aurelia',e:{tuah:1},f:{cheat:1},r:[L('n','Burung hantu makan kerepek... kemudian terbang terus ke Headmaster dan lapor.'),L('prof','Burung hantu aku TAK BOLEH DIRASUAH. Tapi terima kasih kerepek.','#'),L('n','[SISTEM] Kau ditangkap meniru! Markah bertulis -1.','!')]}]}},
+ ac2q:{title:'EP.7 · UJIAN BERTULIS',bg:'library',cast:['p','prof'],party:P3,lines:[
+  L('prof','Mula! Lima belas saat setiap soalan. Pena kau dah bersihir — dia takkan tulis jawapan salah... rasanya.')],
+  then:{type:'quiz',title:'Ujian Bertulis Arcanum',to:'ac3',pool:'acad',n:4,done:s=>{const sc=Math.max(0,s-(S.flags.cheat?1:0));S.flags.acw=sc;return sc>=3?[L('prof','Cemerlang! '+sc+'/4. Kau faham sihir... dan logik.','♥')]:sc>=2?[L('prof','Lulus cukup-cukup makan. '+sc+'/4.','...')]:[L('prof','Gagal bertulis, '+sc+'/4... tapi Arcanum percaya peluang kedua. Peringkat Amali boleh tampung.','#')]}}},
+ ac3:{title:'EP.7 · LABIRIN BUKU HIDUP',bg:'library',cast:['p','prof','mira'],party:P3,lines:[
+  L('prof','Peringkat Dua: AMALI. Masuk Labirin Buku Hidup dan bawa balik Bunga Kristal dari tengahnya.'),
+  L('mira',S=>S.flags.acl==='join'?'Labirin?! Ni la sebab aku gagal dulu... {n}, jangan lepaskan aku!':'(Dari luar tingkap, Luna melambai risau. Dia dah sesat dua kali cari tandas.)','#')],
+  then:{type:'maze',t:3,to:'ac3b'}},
+ ac3b:{title:'EP.7 · TENGAH LABIRIN',bg:'library',cast:['p','mira'],party:P3,lines:[
+  L('n','Di tengah labirin, Bunga Kristal bersinar — dan seorang pelajar junior menangis, tersepit bawah rak buku yang tumbang.'),
+  L('n','Bunga itu mula layu. Masa makin suntuk.','!')],
+  then:{type:'choice',to:'ac4',opts:[
+   {t:'Selamatkan pelajar itu dulu (bunga mungkin layu)',e:{hati:2},f:{acp:'save',acs:1},r:[L('n','Kau angkat rak. Budak itu selamat. Bunga Kristal... layu sikit.'),L('prof','(suara bergema) Bunga layu, tapi hati segar. Markah PENUH untuk amali.','♥')]},
+   {t:'Ambil bunga dulu, kemudian tolong',e:{akal:1},f:{acp:'flower',acs:1},r:[L('n','Kau ambil bunga, lepas tu angkat rak. Cekap, tapi budak itu pandang kau macam robot.'),L('prof','(suara bergema) Tepat masa. Markah sederhana.','...')]},
+   {t:'Suruh Luna bakar rak tu dengan bola api',e:{kuasa:1},f:{acp:'fire',acs:1},r:[L('mira','BOLA API!','!','fire'),L('n','Rak terbakar. Budak itu selamat. Bunga Kristal jadi bunga BAKAR.'),L('prof','(suara bergema) ...Siapa nak bayar rak tu?','#')]}]}},
+ ac4:{title:'EP.7 · DEWAN DUEL ARCANUM',bg:'arena',cast:['p','sera','prof','mira'],party:P3,lines:[
+  L('prof','Peringkat Tiga: DUEL. Tunjukkan kau layak terbang!'),
+  L('n',S=>S.flags.acr==='sera'?'Seraphine melangkah ke depan... lalu menghidupkan Golem Ujian Mk-II di belakangnya. "Aku tak cakap aku sendiri yang lawan."':'Pintu besi terbuka. GOLEM UJIAN MK-II melangkah keluar, berasap dan berbunyi "BIP".'),
+  L('sera','Golem tu aku yang program. Dia tak pernah kalah. Maaf ya~','♥')],
+  then:{type:'battle',foe:'exgolem',to:'ac5',win:[L('n','Golem Mk-II tumbang. Skrin di dadanya tulis: "ERROR 404: KEMENANGAN TIDAK DIJUMPAI".'),L('sera','M-mustahil! Golem aku...!','!')]}},
+ ac5:{title:'EP.7 · KEPUTUSAN UJIAN',bg:'library',cast:['p','prof','sera','mira'],party:P3,lines:[
+  L('prof','Keputusan rasmi Ujian Lesen Terbang...'),
+  L('prof',S=>acRes(S)==='pass'?'LULUS PENUH! Bertulis dan amali kau memuaskan. Lesen Terbang penuh untuk party kau.':'LULUS... PERCUBAAN. Duel kau hebat, tapi kertas dan amali kau — ehem. Lesen Terbang PERCUBAAN.','!'),
+  L('mira',S=>S.flags.acl==='join'?'Aku... aku tak sesat langsung kali ni. Sebab {n} pegang peta.':'Aku tunggu luar tiga jam. Aku sesat dua kali cari tandas. Tapi aku bangga dengan kau!','♥'),
+  L('sera','Hmph. Luna... kau dah berubah. Tahniah.','...')],
+  then:{type:'choice',to:'ac6',opts:[
+   {t:'"Hadiah aku, bagi pada Luna — diploma dia."',e:{hati:2},to:S=>{S.flags.ac=acRes(S);S.flags.lunadip=1;return 'ac6'},r:[L('mira','B-bodoh! Kenapa kau bagi aku?!','#'),L('mira','...Terima kasih. Aku takkan lupa.','♥'),L('n','[SISTEM] Luna menerima Diploma Arcanum yang dia tinggalkan dulu.','!')]},
+   {t:'"Aku ambil Loket Mana, hadiah akademi."',e:{akal:1},give:{x2:1},to:S=>{S.flags.ac=acRes(S);return 'ac6'},r:[L('prof','Pilihan praktikal. Loket ni simpan mana lebih banyak.')]},
+   {t:'"Aku nak cabar Headmaster pula!"',e:{kuasa:1},xp:120,to:S=>{S.flags.ac=acRes(S);return 'ac6'},r:[L('prof','Hohoho! Lain kali, budak. Ambil EXP ni dan pergi.','♥'),L('n','[SISTEM] +120 EXP.','!')]}]}},
+ ac6:{title:'EP.7 · MALAM DI ASRAMA',bg:'inn',cast:['p','mira','sera','rai','syl','lendir','prof'],party:P3,lines:[
+  L('n','Malam itu party kau tidur di asrama akademi. Katil keras, bantal terbang, tapi selamat.'),
+  L('sera','...Boleh aku duduk sini kejap?','...')],
+  then:{type:'ask',title:'Sembang Malam Asrama Arcanum',to:'k1m',items:[
+   {q:'Seraphine, kenapa kau kejam sangat dengan Luna?',a:[L('sera','Kejam? Aku... aku marah sebab dia tinggalkan akademi tanpa cakap selamat tinggal. Kami sebilik tiga tahun.','...'),L('sera','Jangan beritahu dia aku cakap ni!','#')]},
+   {q:'Luna, kenapa kau tinggalkan akademi?',a:[L('mira','Sebab aku sesat tiga kali masa peperiksaan akhir. Aku malu. Aku lari... dan sesat lagi. Sedar-sedar dah sampai Eldoria.','...'),L('mira','Tapi kalau aku tak lari, aku takkan jumpa korang. Jadi... sesat tu bagus kadang-kadang.','♥')]},
+   {q:'Headmaster, Menara Langit tu sebenarnya apa?',a:[L('prof','Dulu ia balai cerap akademi. Lepas Storm Wyvern bersarang di puncak, kami tutup. Kau orang pertama naik dalam 50 tahun.'),L('prof','Kalau jatuh, tolong jatuh ke arah tasik. Senang kami kutip.','...')]},
+   {q:'Raiden, kau pernah belajar sihir?',a:[L('rai','Pernah. Satu hari. Aku terbakar buku teks dengan petir. Mereka halau aku.','...'),L('rai','Bukan salah aku buku tu mudah terbakar.','#')]},
+   {q:'Sylvie, kau pernah mengajar di sini?',a:[L('syl','Dua ratus tahun lepas! Grimwald tu dulu pelajar aku. Dia selalu tertidur dalam kelas.','♥'),L('prof','S-SYLVIE-SENSEI! Jangan cerita!','#')]},
+   {q:'Puru, kau dapat sijil tak?',a:[L('lendir','Blup!','♥'),L('n','Puru tunjuk sekeping kertas basah: "Sijil Penyertaan — Kategori Slime". Entah siapa bagi.')]},
+   {q:'Headmaster, kenapa burung hantu tu tak pernah berkelip?',a:[L('prof','Namanya Profesor Hoot. Dia tak berkelip sejak tahun 1203. Kami pun takut nak tanya.','...')]},
+   {req:'kuudere',q:'Kalau aku tulis tesis, tajuknya apa?',a:[L('p','"Kajian Empirikal Kebarangkalian Dilanggar Truck-kun dan Hubungannya dengan Isekai." ...Efisien.','...'),L('sera','...Aku nak baca tu. Serius.','!')]}]}}
+});
+/* ================= SOALAN KUIZ TAMBAHAN (digabung ke QP selepas data2 dimuat) ================= */
+const QP_ADD={
+ fish:[
+  {q:'Ikan paus bernafas guna apa?',o:['Paru-paru','Insang','Sirip','Ekor'],a:0,x:'Paus ialah mamalia — bernafas guna paru-paru. Sebab tu dia kena timbul ambil udara.'},
+  {q:'Berapa lengan ada pada seekor sotong kurita (octopus)?',o:['6','8','10','12'],a:1,x:'Kurita ada 8 lengan. Sotong biasa pula ada 8 lengan + 2 tentakel.'},
+  {q:'Kuda laut — siapa yang "mengandung" anak?',o:['Ibu','Bapa','Dua-dua bergilir','Tiada, telur ditanam dalam pasir'],a:1,x:'Kuda laut jantan simpan telur dalam kantung dan "melahirkan" anak. Bapa mithali.'},
+  {q:'Bintang laut ada otak tak?',o:['Ada satu otak besar','Ada lima otak','Tiada otak langsung','Otak di setiap lengan'],a:2,x:'Bintang laut tiada otak — cuma jaringan saraf. Tetap hidup bahagia. Inspirasi.'},
+  {q:'Nelayan ada 10 ekor ikan. Semua kecuali 3 terlepas. Tinggal berapa?',o:['7','3','10','0'],a:1,x:'"Semua kecuali 3" terlepas — jadi tinggal 3. Baca soalan perlahan-lahan.'},
+  {q:'Laut mana yang terlalu masin sampai orang terapung tanpa berenang?',o:['Laut Merah','Laut Mati','Laut China Selatan','Laut Hitam'],a:1,x:'Laut Mati — kemasinan dia hampir 10 kali ganda laut biasa.'},
+  {q:'Apa yang selalu ada dalam air tapi tak pernah basah?',o:['Bayang-bayang','Batu','Ikan','Rumpai laut'],a:0,x:'Bayang-bayang kau. Kering selamanya.'},
+  {q:'Lautan paling besar di dunia?',o:['Atlantik','Hindi','Pasifik','Artik'],a:2,x:'Lautan Pasifik — lebih luas daripada semua daratan dunia dicampur.'},
+  {q:'Kalau gigi jerung tercabut, apa jadi?',o:['Dia ompong selamanya','Tumbuh gigi baru','Dia pakai gigi palsu','Dia berhenti makan'],a:1,x:'Jerung boleh ganti beribu-ribu gigi seumur hidup. Doktor gigi jerung memang tiada kerja.'},
+  {q:'Satu bot muat 4 orang. Berapa bot perlu untuk 13 orang?',o:['3','4','5','13'],a:1,x:'13 ÷ 4 = 3 baki 1. Yang baki tu takkan nak berenang — jadi perlu 4 bot.'},
+  {q:'Ikan apa yang terkenal "berjalan" atas lumpur paya bakau?',o:['Ikan belacak','Ikan bilis','Ikan keli','Ikan tongkol'],a:0,x:'Ikan belacak (mudskipper) guna sirip untuk "berjalan" atas lumpur.'},
+  {q:'Penyu laut bertelur di mana?',o:['Atas pokok','Dasar laut dalam','Pantai berpasir','Dalam gua'],a:2,x:'Penyu betina naik ke pantai dan bertelur dalam pasir — macam di Rantau Abang.'},
+  {q:'Kenapa ikan keli dipanggil "catfish" dalam English?',o:['Dia mengiau','Misai dia macam kucing','Dia suka makan kucing','Dia takut air'],a:1,x:'Misai panjang macam kucing. Namazu-sama sangat bangga dengan misai dia.'}],
+ namazu:[
+  {q:'Aku sentiasa mengalir tapi tak pernah penat, ada kuala tapi tak bercakap. Siapa aku?',o:['Sungai','Kuda','Angin','Jam'],a:0,x:'Sungai — "kuala" ialah mulut sungai, dan ia sentiasa mengalir.'},
+  {q:'Apa yang penuh lubang tapi masih boleh simpan air?',o:['Span','Jala','Bakul','Penapis'],a:0,x:'Span! Jala pula... tanya nelayan yang kehilangan ikan.'},
+  {q:'Aku ada leher tapi tiada kepala, ada badan tapi tiada kaki.',o:['Botol','Zirafah','Baju','Gitar'],a:0,x:'Botol. Leher botol, badan botol — kepala tak ada.'},
+  {q:'Aku jatuh dari langit setiap hari tapi tak pernah cedera.',o:['Hujan','Bintang jatuh','Burung','Daun'],a:0,x:'Hujan. Namazu-sama sangat suka hujan.'},
+  {q:'Apa yang boleh kau tangkap, tapi tak boleh kau baling?',o:['Selsema','Bola','Ikan','Batu'],a:0,x:'Selsema! Tangkap senang, baling susah.'},
+  {q:'Apa yang naik bila hujan turun?',o:['Payung','Matahari','Debu','Layang-layang'],a:0,x:'Payung — naik setiap kali hujan turun.'},
+  {q:'Dua itik di depan seekor itik, dua di belakang seekor itik, seekor di tengah. Paling sikit berapa ekor?',o:['3','5','7','4'],a:0,x:'Tiga ekor berbaris: depan, tengah, belakang. Semua syarat dipenuhi.'},
+  {q:'Berapa bulan dalam setahun yang ada 28 hari?',o:['Februari je','Semua 12 bulan','Tiada','Dua bulan'],a:1,x:'Semua bulan ada sekurang-kurangnya 28 hari! Hohoho!'},
+  {q:'Apa yang boleh dipegang dengan tangan kiri, tapi tak boleh dengan tangan kanan?',o:['Siku kanan','Pen','Ikan','Air'],a:0,x:'Siku kanan. Cuba la. Kami tunggu.'},
+  {q:'Kau masuk bilik gelap dengan sebatang mancis. Ada lilin, pelita dan unggun kayu. Apa kau nyalakan dulu?',o:['Mancis','Lilin','Pelita','Unggun kayu'],a:0,x:'Mancis dulu la! Baru yang lain.'}],
+ acad:[
+  {q:'Apa formula kimia air?',o:['H2O','CO2','O2','NaCl'],a:0,x:'H₂O — dua hidrogen, satu oksigen. NaCl tu garam.'},
+  {q:'Minyak masak dalam kuali terbakar. Apa tindakan paling selamat?',o:['Siram air','Tutup dengan tudung periuk / kain basah','Kipas kuat-kuat','Tiup'],a:1,x:'JANGAN siram air pada minyak panas — ia memercik dan marak! Tutup untuk putuskan oksigen.'},
+  {q:'Planet paling besar dalam sistem suria?',o:['Zuhal','Musytari','Bumi','Neptun'],a:1,x:'Musytari (Jupiter).'},
+  {q:'Bunyi bergerak paling laju melalui apa?',o:['Udara','Air','Besi','Vakum'],a:2,x:'Pepejal macam besi paling laju. Dalam vakum, bunyi langsung tak bergerak.'},
+  {q:'Gas apa yang tumbuhan serap masa fotosintesis?',o:['Oksigen','Karbon dioksida','Nitrogen','Helium'],a:1,x:'Tumbuhan serap CO₂ dan lepaskan oksigen.'},
+  {q:'Berapa tulang dalam badan manusia dewasa?',o:['106','206','306','1000'],a:1,x:'206 tulang. Bayi ada lebih kurang 300 — sebahagian bercantum bila membesar.'},
+  {q:'Campur semua warna CAHAYA, kau dapat warna apa?',o:['Hitam','Putih','Coklat','Pelangi'],a:1,x:'Cahaya: campur semua = putih. Cat: campur semua = warna lumpur.'},
+  {q:'Logam apa yang berbentuk cecair pada suhu bilik?',o:['Besi','Emas','Merkuri','Perak'],a:2,x:'Merkuri. Jangan minum. Serius.'},
+  {q:'Air mendidih pada suhu berapa °C (di paras laut)?',o:['90','100','120','212'],a:1,x:'100°C. 212 tu dalam Fahrenheit.'},
+  {q:'Bintang paling dekat dengan Bumi?',o:['Bintang Kutub','Matahari','Sirius','Bulan'],a:1,x:'Matahari! Bulan bukan bintang.'},
+  {q:'Seorang pelajar baca 3 buku sihir sehari. Berapa hari untuk habiskan 21 buku?',o:['5','6','7','8'],a:2,x:'21 ÷ 3 = 7 hari. Luna perlukan 14 — separuh masa dia sesat cari perpustakaan.'},
+  {q:'Burung apa yang terkenal tidur berdiri atas satu kaki?',o:['Flamingo','Burung hantu','Merpati','Penguin'],a:0,x:'Flamingo! Jimat tenaga, katanya.'},
+  {q:'Pelangi biasanya dikira ada berapa warna?',o:['5','6','7','9'],a:2,x:'Tujuh: merah, jingga, kuning, hijau, biru, indigo, ungu.'},
+  {q:'Kenapa langit nampak biru waktu siang?',o:['Pantulan warna laut','Udara serakkan cahaya biru lebih banyak','Langit dicat dewa','Lapisan ozon berwarna biru'],a:1,x:'Serakan Rayleigh — cahaya biru (gelombang pendek) diserakkan lebih banyak oleh udara.'},
+  {q:'Kalau sebatang magnet dipotong dua, apa jadi?',o:['Dua magnet kecil, setiap satu ada kutub utara & selatan','Satu jadi utara, satu jadi selatan','Magnet hilang kuasa','Meletup'],a:0,x:'Setiap kepingan jadi magnet lengkap dengan dua kutub.'}],
+ guild:[
+  {q:'Kedai jual 3 potion dengan harga 100 Gold. Berapa harga 9 potion?',o:['200','300','900','270'],a:1,x:'9 = 3 × 3, jadi 3 × 100 = 300 Gold.'},
+  {q:'Haiwan kebangsaan Malaysia?',o:['Harimau Malaya','Gajah','Orang utan','Kancil'],a:0,x:'Harimau Malaya — ada pada Jata Negara.'},
+  {q:'Ibu negara Jepun?',o:['Osaka','Kyoto','Tokyo','Sapporo'],a:2,x:'Tokyo.'},
+  {q:'Gunung tertinggi di Malaysia?',o:['Gunung Tahan','Gunung Kinabalu','Gunung Ledang','Gunung Jerai'],a:1,x:'Gunung Kinabalu, lebih kurang 4,095 m.'},
+  {q:'Berapa minit dalam 2 jam setengah?',o:['120','130','150','250'],a:2,x:'2 × 60 + 30 = 150 minit.'},
+  {q:'Haiwan paling besar di dunia?',o:['Gajah Afrika','Paus biru','Jerung paus','Zirafah'],a:1,x:'Paus biru — boleh sampai 30 m panjang.'},
+  {q:'Hunter jalan 4 km ke utara, kemudian 3 km ke timur. Berapa jauh dia dari titik mula (garis lurus)?',o:['5 km','7 km','1 km','12 km'],a:0,x:'Pythagoras: √(4² + 3²) = 5 km.'},
+  {q:'Berapa sisi ada pada heksagon?',o:['5','6','7','8'],a:1,x:'Heksa = 6. Macam sarang lebah.'},
+  {q:'Nombor seterusnya: 1, 1, 2, 3, 5, 8, ...?',o:['11','12','13','16'],a:2,x:'Jujukan Fibonacci: 5 + 8 = 13.'},
+  {q:'Apa nama bendera Malaysia?',o:['Jalur Gemilang','Sang Saka','Union Jack','Bintang Timur'],a:0,x:'Jalur Gemilang — 14 jalur merah dan putih.'},
+  {q:'5 goblin makan 5 roti dalam 5 minit. Berapa minit 10 goblin makan 10 roti?',o:['5','10','50','1'],a:0,x:'Setiap goblin makan 1 roti dalam 5 minit, serentak. Tetap 5 minit.'},
+  {q:'Organ paling besar dalam badan manusia?',o:['Hati','Kulit','Otak','Paru-paru'],a:1,x:'Kulit! Ia membalut seluruh badan.'}],
+ tourn:[
+  {q:'Siapa yang "tersalah tekan butang" sampai kau mati?',o:['Goddess Aurelia','Gareth-san','Truck-kun','Kuroha'],a:0,x:'Aurelia. Dia masih belum minta maaf betul-betul.'},
+  {q:'Apa yang Aurelia sedang makan masa kau mula-mula jumpa dia?',o:['Kerepek pisang','Onigiri','Aiskrim slime','Sate naga'],a:0,x:'Kerepek pisang. "Bukan rasuah," katanya.'},
+  {q:'Harga di Kedai Mio boleh tawar tak?',o:['Boleh kalau comel','Boleh hari Jumaat','Tak boleh langsung','Boleh guna Tiket Gacha'],a:2,x:'Harga tetap. Walaupun kau comel.'},
+  {q:'Apa bahagian Gareth-san yang pernah terbakar kena bola api Luna?',o:['Janggut','Kasut','Topi','Jubah'],a:0,x:'Janggut. Semoga ia tenang di sana.'},
+  {q:'Raiden guna elemen apa?',o:['Api','Petir','Air','Bayang'],a:1,x:'Petir! Dan dia sentiasa dramatik.'},
+  {q:'Dalam trope isekai, apa yang selalu hero jerit bila sedar dunia baru macam game?',o:['"STATUS!"','"Mak!"','"Wi-Fi mana?"','"Siapa curi selipar aku?"'],a:0,x:'"STATUS!" — tetingkap status ialah ritual wajib isekai.'},
+  {q:'Apa nama festival Eldoria yang penuh tanglung biru?',o:['Festival Bulan Biru','Festival Bunga Api','Festival Slime','Matsuri Naga'],a:0,x:'Festival Bulan Biru — tempat kau jumpa Raiden.'},
+  {q:'Elf pustakawan yang selalu peluk tiga buku?',o:['Sylvie','Luna','Mio','Hana'],a:0,x:'Sylvie, pustakawan Perpustakaan Tenggelam.'},
+  {q:'Hunter E-Rank naik satu rank setiap bulan. Berapa bulan untuk jadi S-Rank?',o:['4 bulan','5 bulan','6 bulan','Tak pernah'],a:1,x:'E → D → C → B → A → S = 5 kali naik.'},
+  {q:'Menurut ilmu slime Eldoria, slime lebih kurang berapa peratus air?',o:['50%','70%','90%','100%'],a:2,x:'90%! Sebab tu Puru suka minuman manis.'}],
+ lib:[
+  {q:'Aku ada halaman tapi bukan rumah, ada kulit tapi bukan haiwan.',o:['Buku','Pokok','Durian','Kasut'],a:0,x:'Buku — halaman buku dan kulit buku.'},
+  {q:'Aku terbang tanpa sayap, dan menangis tanpa mata.',o:['Awan','Burung','Hantu','Layang-layang'],a:0,x:'Awan — terbang di langit, "menangis" hujan.'},
+  {q:'Aku ada jarum, tapi tak pernah menjahit.',o:['Jam','Penjahit','Benang','Butang'],a:0,x:'Jam — jarum jam berpusing seumur hidup, tak pernah jahit apa-apa.'},
+  {q:'Apa yang ada betul-betul di tengah perkataan "ELDORIA"?',o:['Huruf O','Istana','Guild','Air pancut'],a:0,x:'E-L-D-O-R-I-A — huruf ke-4 daripada 7 ialah O. Heh.'},
+  {q:'Bila kau ada aku, kau nak kongsi aku. Bila kau kongsi aku, aku dah tiada.',o:['Rahsia','Duit','Makanan','Cerita'],a:0,x:'Rahsia — kongsi sekali, terus bukan rahsia lagi.'},
+  {q:'Aku sentiasa lapar; makin banyak makan, makin besar aku. Bagi aku minum, aku mati.',o:['Api','Naga','Lubang hitam','Slime'],a:0,x:'Api — makan kayu, mati bila disiram air.'},
+  {q:'Sebut nama aku, dan aku terus hilang.',o:['Kesunyian','Nafas','Bayang','Nama'],a:0,x:'Kesunyian — sebut je "sunyi", dah tak sunyi.'},
+  {q:'Rumah SATU tingkat, semua dinding warna merah jambu. Tangga warna apa?',o:['Merah jambu','Putih','Tiada tangga','Hitam'],a:2,x:'Rumah satu tingkat — tiada tangga!'}]
+};
+queueMicrotask(()=>{for(const [k,v] of Object.entries(QP_ADD))(QP[k]=QP[k]||[]).push(...v)});
+/* ================= SOALAN AWAKENING TAMBAHAN (+16) ================= */
+PQ.push(
+ {q:'Kau bangun pagi dan dapati kau dah jadi slime. Langkah pertama?',o:[['Latih lompatan, jadi slime paling kuat',{kuasa:2},'oresama'],['Kaji anatomi badan baru',{akal:2},'kuudere'],['Cari slime lain buat kawan',{hati:2},'deredere'],['"Akhirnya, isekai versi aku!"',{tuah:2},'chuuni']]},
+ {q:'Group chat kelas senyap seminggu. Kau...',o:[['Hantar meme, hidupkan suasana',{hati:1,laju:1},'genki'],['Senyap juga. Lagi aman.',{akal:2},'kuudere'],['Taip "korang okey?" — tapi padam sebelum hantar',{hati:2},'dandere'],['"B-bukan aku rindu korang ke apa..."',{kuasa:1,hati:1},'tsundere']]},
+ {q:'Lif rosak. Rumah kau tingkat 20.',o:[['Naik tangga. Kardio percuma!',{kuasa:1,laju:1},'genki'],['Kira masa optimum tunggu lif dibaiki',{akal:2},'kuudere'],['Tolong mak cik angkat barang naik',{hati:2},'deredere'],['"Lif ni... tersegel kuasa jahat."',{tuah:2},'chuuni']]},
+ {q:'Kau menang cabutan bertuah. Pilih satu hadiah:',o:[['Pedang samurai replika',{kuasa:2},'oresama'],['Set ensiklopedia lengkap',{akal:2},'dandere'],['Baucar makan untuk satu keluarga',{hati:2},'deredere'],['Kotak misteri',{tuah:2},'genki']]},
+ {q:'Boss terakhir dalam game susah gila. Kau...',o:[['Grind sampai level maksimum',{kuasa:1,akal:1},'oresama'],['Cari strategi kat internet',{akal:2},'kuudere'],['Ajak kawan main co-op',{hati:2},'deredere'],['Cuba terus, harap dapat CRITICAL',{tuah:2},'chuuni']]},
+ {q:'Ada lipas terbang masuk bilik!',o:[['Lawan dengan selipar!',{kuasa:2},'oresama'],['Buka tingkap, halau dengan strategi',{akal:2},'kuudere'],['Jerit & lari keluar laju gila',{laju:2},'genki'],['(Membeku. Pura-pura tak nampak.)',{hati:1,tuah:1},'dandere']]},
+ {q:'Kawan baik kau menang anugerah yang kau pun nak.',o:[['"Tahniah! Belanja aku makan!"',{hati:2},'deredere'],['"Hmph... tahun depan aku menang."',{kuasa:2},'tsundere'],['Analisis kenapa dia menang',{akal:2},'kuudere'],['Peluk dia sambil melompat-lompat',{hati:1,laju:1},'genki']]},
+ {q:'Kalau kau jadi raksasa dalam game, kau nak jadi...',o:[['Naga purba',{kuasa:2},'oresama'],['Slime comel tapi licik',{akal:1,tuah:1},'kuudere'],['Mimic — peti harta yang menggigit',{tuah:2},'chuuni'],['Kucing ninja',{laju:2},'genki']]},
+ {q:'Hujan lebat, kau tak bawa payung.',o:[['Redah je! Hujan tak boleh kalahkan aku!',{kuasa:2},'oresama'],['Tunggu dalam kedai, baca majalah',{akal:2},'dandere'],['Kongsi payung dengan orang tak dikenali',{hati:2},'deredere'],['Lari laju dari bumbung ke bumbung',{laju:2},'genki']]},
+ {q:'Kalau kau dapat satu skill dunia sebenar...',o:[['Masak sedap macam chef',{hati:2},'deredere'],['Faham semua bahasa',{akal:2},'kuudere'],['Lari selaju kereta',{laju:2},'genki'],['Selalu menang gacha',{tuah:2},'chuuni']]},
+ {q:'Mak suruh kau beli garam. Kau balik bawa...',o:[['Garam, telur, gula — sebab aku dah agak',{akal:2},'kuudere'],['Garam, dan aiskrim untuk semua',{hati:2},'deredere'],['Garam. Rekod baru: 3 minit.',{laju:2},'genki'],['Tiket loteri. Garam terlupa.',{tuah:2},'chuuni']]},
+ {q:'Kau jumpa kucing jalanan yang comel.',o:[['Bawa balik, bagi nama',{hati:2},'deredere'],['"J-jangan ikut aku!" (tapi bagi makan diam-diam)',{hati:1,kuasa:1},'tsundere'],['Pandang lama-lama, malu nak sentuh',{hati:1,akal:1},'dandere'],['Main kejar-kejar dengan dia',{laju:2},'genki']]},
+ {q:'Gaya tidur kau?',o:[['Tidur lewat, bangun awal — badan besi',{kuasa:2},'oresama'],['Tepat 8 jam, jadual ketat',{akal:2},'kuudere'],['Peluk bantal busuk sejak kecil',{hati:2},'dandere'],['Tidur bila-bila, mimpi jadi hero',{tuah:2},'chuuni']]},
+ {q:'Kau tersalah masuk kelas lain. Semua orang pandang.',o:[['"Aku memang nak masuk sini." (duduk dengan yakin)',{kuasa:2},'oresama'],['Keluar dengan tenang, macam tiada apa',{akal:2},'kuudere'],['"Hehe, maaf!" — lari laju',{laju:2},'genki'],['Muka merah, nak hilang dari muka bumi',{hati:2},'dandere']]},
+ {q:'Musim perayaan! Bahagian paling kau suka?',o:[['Makan sampai tak boleh bangun',{kuasa:2},'oresama'],['Kira duit raya dalam spreadsheet',{akal:2},'kuudere'],['Jumpa semua saudara-mara',{hati:2},'deredere'],['Main bunga api',{laju:1,tuah:1},'genki']]},
+ {q:'Dewi bagi kau satu permintaan. Kau minta...',o:[['Kekuatan tak terkalahkan',{kuasa:2},'oresama'],['Semua ilmu dunia',{akal:2},'kuudere'],['Semua orang yang aku sayang bahagia',{hati:2},'deredere'],['"Bagi aku sepuluh lagi permintaan."',{tuah:2},'chuuni']]}
+);
 
 /* ================= SOALAN AWAKENING (24, rawak 8) ================= */
 PQ.push(
@@ -1499,7 +1995,7 @@ function hubExtraClick(d){
   if(d.petq){S.flags.petq={k0:S.kills};toast('Quest Khas diterima!','#ffd84a');renderPlay();return 1}
   if(d.petqd){S.items.m_fur-=5;S.flags.tame=1;S.flags.petq=null;toast('Dapat TAMING SCROLL! Kandang Pet dibuka','#ffd84a');FX('confetti');SFX.lvl();renderPlay();return 1}
   if(d.camp){S.view='hub';if(Math.random()<.5){toast('⛺ Malam yang tenang. HP & MP penuh!','#6dff8a');S.hp=MHP();S.mp=MMP();lastBg='';$('pbg').src=paint('camp');FX('heal');setTimeout(renderPlay,900)}
-    else{toast('⚠ Raksasa serang khemah kau!','#ff6a6a');shake(5);const t=Math.max(0,Math.min(5,S.ch-1));startBattle(mkFoe(t,false),'camp',{bg:'camp'})}return 1}
+    else{toast('⚠ Raksasa serang khemah kau!','#ff6a6a');shake(5);const t=Math.max(0,Math.min(5,S.ch-1));S.hp=Math.max(S.hp,Math.round(MHP()*.6));startBattle(mkFoe(Math.max(0,Math.min(2,S.ch-2)),false),'camp',{bg:'camp'})}return 1}
   return 0}
 /* ===== MINI GAME ===== */
 const MGLOOT=['onigiri','potion','ether','m_gel','m_fur','soda','takoyaki','miso','m_ore','cocoa'];
@@ -1599,7 +2095,10 @@ function judge(){
   const pk=Object.keys(PERS).sort((a,b)=>(S.cp[b]||0)-(S.cp[a]||0))[0];
   return{cls,pers:pk};
 }
-const pickPQ=()=>shuf(PQ.map((_,i)=>i)).slice(0,PQN);
+const pickPQ=()=>{const K='isk-pqseen';let seen=[];try{seen=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+  const all=PQ.map((_,i)=>i);let fresh=shuf(all.filter(i=>!seen.includes(i)));
+  if(fresh.length<PQN){seen=[];fresh=shuf(all)}
+  const pick=fresh.slice(0,PQN);try{localStorage.setItem(K,JSON.stringify(seen.concat(pick)))}catch(e){}return pick};
 const baseStats=()=>{const st=ST0();Object.keys(st).forEach(k=>st[k]=1+Math.round(S.cs[k]/2));Object.entries(PERS[S.pers].b).forEach(([k,v])=>st[k]+=v);return st};
 function renderCreate(){
   const el=$('cwrap');
@@ -1894,6 +2393,9 @@ function onStatus(e){const b=e.target.closest('button');if(!b||b.disabled)return
   if(d.ldcode){const v=unpack($('svCode').value);if(v)loadInto(v);else toast('Kod save tak sah','#ff6a6a');return}
 }
 function useItem(k){const it=ITEMS[k];if(!S.items[k])return false;let ok=true;
+  if(it.k==='hp'&&S.hp>=MHP()){toast('HP dah penuh!','#9a9aa8');return false}
+  if(it.k==='mp'&&S.mp>=MMP()){toast('MP dah penuh!','#9a9aa8');return false}
+  if(it.k==='cure'&&!(S.bt&&S.bt.ps&&Object.values(S.bt.ps).some(v=>v>0))){toast('Takde status untuk dipulihkan.','#9a9aa8');return false}
   if(it.k==='hp'){const n=Math.min(MHP()-S.hp,it.v);S.hp+=n;toast(`+${n} HP`,'#6dff8a');FX('heal')}
   else if(it.k==='mp'){S.mp=Math.min(MMP(),S.mp+it.v);toast(`+${it.v} MP`,'#6ad5ff')}
   else if(it.k==='full'){S.hp=MHP();S.mp=MMP();FX('heal')}
@@ -1966,6 +2468,7 @@ function bact(k){
   if(k.startsWith('i:')){if(!useItem(k.slice(2)))return;B.menu=null;log=`${S.name} guna ${ITEMS[k.slice(2)].n}.`}
   else if(B.ps.dizzy>0&&Math.random()<.35&&k!=='def'){const d=Math.max(1,Math.round(MHP()*.05));S.hp-=d;pop(d,'',pcast());log=`💫 Pening! ${S.name} terpukul diri sendiri. ${d} DAMAGE.`}
   else if(k==='atk'){const r=hitFoe(ATK()+B.buff+R3(4));FX('slash');log=`${S.name} menyerang — ${rtxt(r)}.`}
+  else if(k==='run'&&B.ctx==='story'){toast('Tak boleh lari dalam battle cerita!','#ff8a8a');return}
   else if(k==='run'){if(Math.random()<Math.min(.9,.5+ST('laju')*.04)){SFX.sel();B.log='Kau berjaya LARI!';return endBattle(false)}log='Gagal lari!'}
   else if(k==='cls'){S.mp-=5;const sk=CL().sk,P=(ATK()*.7+sk.b*.5+ST(sk.st)*sk.m*.6+B.buff/2)*lvM(S.clv),el=elemOf(sk.n,sk.k);let r;FX(el.fx);
     switch(sk.k){
@@ -2033,7 +2536,7 @@ function enemyTurn(){
   if(S.hp<=0){B.log=log;renderBattle();return setTimeout(lose,900)}
   B.log=log;
   if(pt.skip){B.busy=true;renderBattle();return setTimeout(enemyTurn,1300)}
-  B.busy=false;renderBattle();
+  B.busy=false;renderBattle();save();
 }
 function endBattle(won){const B=S.bt;S.bt=null;$('foe').dataset.f='';$('foe').hidden=true;$('bwin').hidden=true;
   if(B.ctx==="maze"){if(won&&B.foe.boss&&S.mz)return mazeClear();renderPlay();return}
@@ -2053,22 +2556,24 @@ function win(){
 }
 /* MATI: hidup semula, cedera kritikal, time loop atau GAME OVER */
 function lose(){
-  const B=S.bt;SFX.bad();
-  {const pd=petD();if(pd&&pd.k==='rev'&&!B.petRev){B.petRev=true;S.hp=Math.round(MHP()*pd.v);B.ps={};FX('holy');B.log=`🐾 ${petName()} menyala terang! Kau HIDUP SEMULA dengan ${Math.round(pd.v*100)}% HP!`;B.busy=false;toast('REVIVE!','#ffd84a');return renderBattle()}}
-  if(S.items.phoenix>0){S.items.phoenix--;S.hp=Math.round(MHP()*.5);B.ps={};FX('heal');B.log='🪶 Bulu Phoenix terbakar! Kau HIDUP SEMULA dengan 50% HP!';B.busy=false;toast('REVIVE!','#ffd84a');return renderBattle()}
-  if(!B.rev&&S.party.includes('dewi')&&Math.random()<.12+ST('hati')*.012){B.rev=true;S.hp=Math.round(MHP()*.4);B.ps={};FX('holy');B.log='Aurelia menjerit: "JANGAN MATI, BODOH!" Cahaya dewi menghidupkan kau semula! (40% HP)';B.busy=false;toast('REVIVE!','#ffd84a');return renderBattle()}
-  S.deaths++;const lp=$('loop');lp.hidden=false;
+  const B=S.bt;if(!B)return;SFX.bad();const again=!!B.lost;
+  if(!again){const pd=petD();if(pd&&pd.k==='rev'&&!B.petRev){B.petRev=true;S.hp=Math.round(MHP()*pd.v);B.ps={};FX('holy');B.log=`🐾 ${petName()} menyala terang! Kau HIDUP SEMULA dengan ${Math.round(pd.v*100)}% HP!`;B.busy=false;toast('REVIVE!','#ffd84a');renderBattle();return save()}}
+  if(!again&&S.items.phoenix>0){S.items.phoenix--;S.hp=Math.round(MHP()*.5);B.ps={};FX('heal');B.log='🪶 Bulu Phoenix terbakar! Kau HIDUP SEMULA dengan 50% HP!';B.busy=false;toast('REVIVE!','#ffd84a');renderBattle();return save()}
+  if(!again&&!B.rev&&S.party.includes('dewi')&&Math.random()<.12+ST('hati')*.012){B.rev=true;S.hp=Math.round(MHP()*.4);B.ps={};FX('holy');B.log='Aurelia menjerit: "JANGAN MATI, BODOH!" Cahaya dewi menghidupkan kau semula! (40% HP)';B.busy=false;toast('REVIVE!','#ffd84a');renderBattle();return save()}
+  if(!again){S.deaths++;B.lost={}}const L=B.lost;const lp=$('loop');lp.hidden=false;
   if(B.ctx==='story'){
-    if(S.revives>0){S.revives--;S.loops++;
+    if(!again&&S.revives>0){S.revives--;S.loops++;L.loop=1}
+    if(L.loop){
       lp.innerHTML=`<div class="win" style="max-width:560px"><h2>⟲ TIME LOOP</h2><p>Dunia jadi gelap... kemudian berputar ke belakang. Kau kembali ke saat sebelum pertarungan, dengan semua ingatan masih ada.</p><p style="color:var(--pink)">Aurelia: "Save Point berfungsi! Tapi... ia makin malap. Tinggal <b>${S.revives}</b> kali lagi."</p><p>Bonus ingatan: DAMAGE kau dalam battle cerita kini +${S.loops*25}%.</p>
-       <div class="btns"><button class="btn" data-lp="retry">CUBA LAGI ▶</button><button class="btn alt" data-lp="town">BALIK BANDAR & GRIND DULU</button></div></div>`}
+       <div class="btns"><button class="btn" data-lp="retry">CUBA LAGI ▶</button>${S.ch>0||S.hr?'<button class="btn alt" data-lp="town">BALIK BANDAR & GRIND DULU</button>':''}</div></div>`}
     else lp.innerHTML=`<div class="win go" style="max-width:560px"><h2>☠ GAME OVER</h2><p>Save Point dalam jiwa kau dah habis. Tiada time loop lagi.</p><p style="color:var(--mut)">Kau boleh muat save lama, atau bangun di klinik Eldoria dengan cedera kritikal (hilang 25% Gold, nyawa time loop pulih 1).</p>
        <div class="btns"><button class="btn" data-lp="load">💾 MUAT SAVE</button><button class="btn alt" data-lp="clinic">BANGUN DI KLINIK</button><button class="btn alt" data-lp="title">MENU UTAMA</button></div></div>`}
-  else{const lost=Math.round(S.gold*.25);S.gold-=lost;S.inj=2;S.hp=Math.max(1,Math.round(MHP()*.3));S.mp=Math.round(MMP()*.3);
+  else{const camp=B.ctx==='camp';if(!again){L.g=camp?0:Math.round(S.gold*.25);S.gold-=L.g;S.inj=camp?1:2;S.hp=Math.max(1,Math.round(MHP()*(camp?.5:.3)));S.mp=Math.round(MMP()*.3)}const lost=L.g;
     lp.innerHTML=`<div class="win" style="max-width:560px"><h2>🩸 CEDERA KRITIKAL</h2><p>Kau rebah. ${B.ctx==='camp'?'Raksasa ganas tu serang khemah kau waktu tidur. Peronda bandar jumpa kau pagi esok':'Party heret kau keluar dari '+(B.ctx==='maze'?'Gate':'medan')} dan bawa balik ke Eldoria.</p>
-     <p style="color:#ff8a8a">-${lost} Gold (bayaran rawatan) · HP maks -30% untuk 2 run (atau sembuh di Klinik 80G)</p><div class="btns"><button class="btn" data-lp="inj">BANGUN ▶</button></div></div>`}
-  lp.querySelector('button').focus();
+     <p style="color:#ff8a8a">${lost?`-${lost} Gold (bayaran rawatan) · `:'Peronda tak caj apa-apa · '}HP maks -30% untuk ${S.inj} run (atau sembuh di Klinik 80G)</p>${B.ctx==='camp'?'<p class="mut">Tip: jual bahan raksasa kat Tukang Besi untuk dapat gold motel.</p>':''}<div class="btns"><button class="btn" data-lp="inj">BANGUN ▶</button></div></div>`}
+  lp.querySelector('button').focus();save();
 }
+{const _rpL=renderPlay;renderPlay=function(){const r=_rpL.apply(this,arguments);if(S.screen==='play'&&S.bt&&S.bt.lost&&$('loop').hidden)setTimeout(()=>{if(S.bt&&S.bt.lost&&$('loop').hidden)lose()},60);return r}}
 function onLoop(e){const b=e.target.closest('[data-lp]');if(!b)return;SFX.sel();const a=b.dataset.lp,B=S.bt;$('loop').hidden=true;
   if(a==='retry'){S.bt=null;$('foe').dataset.f='';return startBattle(storyFoe(B.foe.key),'story')}
   if(a==='town'||a==='clinic'||a==='inj'){if(a==='clinic'){S.gold-=Math.round(S.gold*.25);S.inj=2;S.revives=1}if(a!=='inj')S.hp=Math.round(MHP()*.5);S.bt=null;S.mz=null;$('foe').dataset.f='';return go('town')}
@@ -2103,7 +2608,7 @@ function renderMaze(){const M=S.mz,n=M.n,p=$('panel');p.hidden=false;
 }
 function mazeMove(dir){const M=S.mz;if(!M||S.bt)return;
   if(dir==='x'){S.mz=null;SFX.sel();toast('Kau keluar dari Gate','#9a9aa8');if(M.hunt){S.view='loc';return renderPlay()}return go('town')}
-  if(dir===9){if(useItem('potion'))renderMaze();return}
+  if(dir===9){if(useItem('potion')){renderMaze();save()}return}
   const n=M.n,i=M.p,bit=1<<dir,d=[-n,1,n,-1][dir];if(M.w[i]&bit){tone(90,.05);return}
   M.p=i+d;M.steps++;M.since++;revealM();tone(440+R3(3)*40,.03,'triangle',.03);
   const tl=M.tiles[M.p];
@@ -2228,7 +2733,7 @@ function placeWalk(){const w=$('walk');if(!w||w.hidden)return;const pw=$('play')
   w.querySelectorAll('.wsp').forEach(el=>el.classList.toggle('near',+el.dataset.i===near));WK.near=near===null?null:WK.sp[near];
   const a=w.querySelector('.wa');a.disabled=!WK.near;a.textContent=WK.near?(WK.near.ic?'MASUK':'CAKAP'):'A';
   w.querySelector('.wtip').textContent=WK.near?`${WK.near.n}${WK.near.lock?' · 🔒 '+WK.near.lock:''}`:'◀ ▶ untuk jalan · dekati orang untuk berbual'}
-function wGo(d){WK.dir=d;if(!d){WK.tgt=null;$('wme')?.classList.remove('mv');return}if(!WK.raf){WK.last=0;$('wme')?.classList.add('mv');WK.raf=requestAnimationFrame(wStep)}}
+function wGo(d){if(d&&!WK.dir&&walkOn()){S.wx=Math.max(30,Math.min((WK.W||9999)-30,(S.wx||0)+d*28));WK.face=d;placeWalk()}WK.dir=d;if(!d){WK.tgt=null;$('wme')?.classList.remove('mv');return}if(!WK.raf){WK.last=0;$('wme')?.classList.add('mv');WK.raf=requestAnimationFrame(wStep)}}
 function wStep(t){if(!walkOn()||!WK.dir){WK.raf=0;$('wme')?.classList.remove('mv');return}
   const dt=WK.last?Math.min(50,t-WK.last):16;WK.last=t;WK.face=WK.dir;S.wx=Math.max(30,Math.min(WK.W-30,S.wx+WK.dir*dt*.32));
   if((WK.step+=dt)>230){WK.step=0;tone(150+R3(3)*20,.025,'square',.025)}
@@ -2270,6 +2775,374 @@ $('boxX').addEventListener('keydown',e=>e.stopPropagation());
 /* kunci zoom (iOS Safari abaikan user-scalable=no) */
 ['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+
+/* ================= art v11: SENI & ANIMASI (ejen seni) =================
+   Semua grafik dilukis piksel demi piksel dengan kanvas (asli, tiada aset luar).
+   Fungsi enjin dibalut (wrap) supaya pembetulan logik dalam engine*.js kekal. */
+const ART={c:{},u:{wu:8,pu:4,fu:12,fb:13},uk:'',tick:0};
+const OUTC='#120a1a';
+function pxc(w,h,draw,key){if(key&&ART.c[key])return ART.c[key];const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  const R=(a,b,ww,hh,col)=>{if(!col||ww<=0||hh<=0)return;x.fillStyle=col;x.fillRect(Math.round(a),Math.round(b),Math.max(1,Math.round(ww)),Math.max(1,Math.round(hh)))};
+  const D=(cx,cy,r,col)=>{for(let y=-r;y<=r;y++){const ww=Math.round(Math.sqrt(r*r-y*y));R(cx-ww,cy+y,ww*2+1,1,col)}};
+  draw(R,D,x,w,h);const u=c.toDataURL();if(key)ART.c[key]=u;return u}
+/* grid art (tak dicermin), ol=tambah garis luar gelap */
+function gpx(rows,pal,key,ol){const h=rows.length,w=Math.max(...rows.map(r=>r.length)),o=ol?1:0;
+  return pxc(w+o*2,h+o*2,R=>{const on=(i,j)=>j>=0&&j<h&&i>=0&&i<rows[j].length&&rows[j][i]!=='.'&&!!pal[rows[j][i]];
+    if(ol)for(let j=-1;j<=h;j++)for(let i=-1;i<=w;i++)if(!on(i,j)&&(on(i-1,j)||on(i+1,j)||on(i,j-1)||on(i,j+1)))R(i+o,j+o,1,1,OUTC);
+    rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='.'&&pal[ch])R(i+o,j+o,1,1,pal[ch])}))},key)}
+
+/* ---------- 1. Raksasa ikut tema Gate (visual sahaja: tpl & pal) ---------- */
+const SKIN={
+ 'Goblin Raider':['goblin',{g:'#6aa84a',h:'#5a3a1a',o:'#8a6a3a',b:'#4a2a14',e:'#ff3020',m:'#3a1a0a',w:'#fff8d0'}],
+ 'Sewer Rat':['rat',{b:'#7a6a5a',p:'#ff9aa8',n:'#ff7a8a',w:'#e8e0d0',e:'#ff3030'}],
+ 'Subway Wraith':['ghost',{g:'#c8d0ff',w:'#ffffff',e:'#3a2a6a',m:'#3a2a6a'}],
+ 'Office Zombie':['zombie',{h:'#3a3a2a',s:'#8ab07a',p:'#6a9060',w:'#e8e8e0',o:'#c8c8c0',t:'#a02a2a',b:'#2a2a3a',e:'#3a1a1a',m:'#5a1a1a'}],
+ 'Miner Ghost':['ghost',{g:'#bfe8ff',w:'#ffffff',e:'#1a3a5a',m:'#1a3a5a'}],
+ 'Golemling':['golem',{r:'#7a9ab8',c:'#d8f8ff',e:'#3ae0ff'}],
+ 'Crystal Bat':['bat',{b:'#3ae0ff',e:'#ff40c0',w:'#e8fbff'}],
+ 'Siren':['siren',{h:'#3ae0ff',s:'#bfe8ff',o:'#2a6a8a',a:'#fff',b:'#1a3a5a',f:'#ff9ad0',y:'#ffd84a',g:'#2a9ab0'}],
+ 'Harpy':['harpy',{h:'#ffb040',s:'#f0c098',o:'#a06a2a',a:'#fff',b:'#5a3a1a',f:'#ff6a3a',y:'#ffd84a',g:'#c08a3a'}],
+ 'Fire Imp':['imp',{s:'#e0402a',n:'#ffd040',a:'#7a1a1a',o:'#ffb040',y:'#ffe066',e:'#120a1a',m:'#3a0a0a',w:'#fff'}],
+ 'Crab Knight':['crab',{a:'#e0503a',e:'#120a1a',w:'#fff',m:'#7a1a0a'}],
+ 'Jellyfish':['jelly',{g:'#c08aff',w:'#f0e0ff',n:'#e0b8ff',e:'#3a1a6a',m:'#7a3aa0'}]
+};
+(function(){const ap=f=>{const s=SKIN[f[0]];if(s&&TPL[s[0]]){f[1]=s[0];f[2]=s[1]}};
+  HUNT.forEach(h=>(h.f||[]).forEach(ap));
+  const fs={goblin:['goblin',SKIN['Goblin Raider'][1]],ghost:['ghost',SKIN['Subway Wraith'][1]]};
+  for(const k in fs)if(FOES[k]){FOES[k].tpl=fs[k][0];FOES[k].pal=fs[k][1]}
+  if(FOES.kraken&&TPL.kraken){FOES.kraken.tpl='kraken';FOES.kraken.pal=Object.assign({y:'#ffe066',e:'#120a1a',w:'#ffd0f0'},FOES.kraken.pal)}})();
+
+/* ---------- 2. Latar Gate bertema (api/air/ais/hutan/undead/abyss) ---------- */
+Object.assign(BGS,{
+ gE(x,R,bands,disk,tri,cloud,r){bands(['#08141a','#0a1c1e','#0e2622','#123026'],62);for(let i=0;i<30;i++)R(r()*160,r()*30,1,1,'#9ab8a0');disk(128,14,6,'#e8f0c0');disk(126,13,5,'#0a1c1e');
+  for(let i=0;i<14;i++)tri(i*12+r()*6,14+r()*10,16,46,'#0c2418');for(let i=0;i<10;i++)tri(i*17+8,26+r()*8,18,38,'#10301c');
+  R(0,60,160,30,'#1a3418');for(let i=0;i<60;i++)R(r()*160,60+r()*30,1,2,'#24481e');for(let y=62;y<90;y++)R(66-(y-62)*.8,y,28+(y-62)*1.6,1,'#4a3a22');
+  const hut=(a,b,s)=>{tri(a,b-14*s,22*s,14*s,'#8a7040');for(let k=0;k<4;k++)R(a-8*s+k*5*s,b-6*s,1,6*s,'#5a4a22');R(a-3*s,b-6*s,6*s,6*s,'#1a120a');R(a-1,b-17*s,2,4,'#5a4a22')};hut(28,62,1);hut(134,64,1.2);
+  disk(80,72,16,'rgba(255,140,40,.10)');disk(80,72,9,'rgba(255,170,60,.16)');R(74,74,12,2,'#5a3018');tri(80,64,8,10,'#ff6a1a');tri(80,68,4,6,'#ffd040');
+  R(104,80,6,1,'#e8e0c8');R(103,79,1,3,'#e8e0c8');R(110,79,1,3,'#e8e0c8');
+  [[14,78],[46,84],[120,82],[150,76]].forEach(([a,b])=>{R(a,b,1,3,'#e8e0c8');R(a-2,b-2,5,2,'#e0283c');R(a-1,b-2,1,1,'#fff')});for(let i=0;i<12;i++)R(r()*160,30+r()*40,1,1,'#d8ff6a')},
+ gD(x,R,bands,disk,tri,cloud,r){bands(['#06080c','#0a0e14'],12);R(0,12,160,40,'#28383a');for(let y=12;y<52;y+=5)R(0,y,160,1,'#1e2c2e');for(let a=0;a<160;a+=7)for(let y=12;y<52;y+=10)R(a+3,y,1,5,'#1e2c2e');
+  R(0,30,160,3,'#3a8a6a');R(0,34,160,1,'#2a6a4a');for(let a=6;a<160;a+=30){const on=r()>.3;R(a,8,14,2,on?'#d8fff0':'#3a4a4a');if(on)tri(a+7,10,30,40,'rgba(200,255,230,.05)')}
+  R(56,16,48,10,'#0e1a1c');R(57,17,46,8,'#1a3a3a');for(let i=0;i<9;i++)R(60+i*5,19,3,4,i===4?'#1a3a3a':'#8adfc0');
+  for(let a=20;a<160;a+=50){R(a,12,8,46,'#3a4a4c');R(a,12,2,46,'#4a5e60');R(a+6,12,2,46,'#2a3638')}
+  R(0,52,160,8,'#4a4a52');R(0,58,160,3,'#d8b830');for(let a=0;a<160;a+=6)R(a,58,3,3,'#1a1a1a');
+  R(0,61,160,29,'#0e1014');for(let a=0;a<160;a+=8)R(a,70,5,18,'#2a2018');R(0,72,160,2,'#7a7a80');R(0,82,160,2,'#7a7a80');
+  for(let i=0;i<6;i++){const a=r()*160,b=14+r()*40;disk(a,b,4,'rgba(140,255,200,.10)');disk(a,b,2,'rgba(200,255,230,.35)')}for(let i=0;i<6;i++){R(i*2,12+i,1,1,'#8a9a9a');R(158-i*2,12+i,1,1,'#8a9a9a')}},
+ gC(x,R,bands,disk,tri,cloud,r){bands(['#040c18','#081626','#0c2036','#102a46']);for(let a=0;a<160;a+=6)R(a,0,6,6+r()*14,'#1a2a44');
+  for(let i=0;i<22;i++){const a=r()*160,h=4+r()*10;for(let y=0;y<h;y++){const w=Math.max(1,Math.round(3*(1-y/h)));R(a-w/2,8+y,w,1,y<2?'#e8fbff':'#9ae0ff')}}
+  [30,120].forEach(a=>{R(a,20,4,46,'#5a3a22');R(a+22,20,4,46,'#5a3a22');R(a-2,18,30,4,'#6a4a2a')});
+  for(let i=0;i<10;i++){const a=r()*160,b=46+r()*16,h=12+r()*14;tri(a,b,8,h,i%3?'#7ae8ff':'#c8f4ff');R(a-1,b+2,1,h-4,'#fff')}
+  R(0,66,160,24,'#bcdcee');for(let a=0;a<160;a+=4)R(a,65+Math.round(Math.sin(a/7)),4,2,'#e8f6ff');for(let i=0;i<40;i++)R(r()*160,68+r()*22,2,1,'#9ac0d8');
+  R(0,78,160,1,'#5a5a6a');R(0,84,160,1,'#5a5a6a');for(let a=0;a<160;a+=8)R(a,77,2,9,'#6a4a2a');
+  R(98,66,22,10,'#4a4a56');R(98,66,22,2,'#7a7a8a');disk(103,77,2,'#222');disk(115,77,2,'#222');for(let i=0;i<5;i++)tri(102+i*4,60,5,7,'#7ae8ff');for(let i=0;i<30;i++)R(r()*160,r()*66,1,1,'#e8fbff')},
+ gB(x,R,bands,disk,tri,cloud,r){bands(['#06243c','#073050','#083c62','#0a4a74','#0c5884']);for(let i=0;i<6;i++)tri(14+i*28,0,14,90,'rgba(170,235,255,.06)');
+  R(10,30,20,40,'#0a3a5a');tri(20,22,26,8,'#0a3a5a');R(120,24,26,46,'#0a3a5a');R(124,20,18,4,'#0a3a5a');for(let a=122;a<146;a+=6)R(a,30,3,12,'#083050');
+  const col=(a,h,brk)=>{R(a,70-h,10,h,'#6a8a96');R(a,70-h,2,h,'#8aaab4');R(a+8,70-h,2,h,'#4a6a76');R(a-2,67-h,14,3,brk?'#5a7a86':'#7a9aa6');if(brk)R(a+4,64-h,6,3,'#6a8a96');R(a-2,68,14,3,'#5a7a86')};col(40,34,1);col(70,22,0);col(100,40,1);R(52,30,40,4,'#7a9aa6');
+  R(0,70,160,20,'#3a6a6a');for(let a=0;a<160;a+=3)R(a,69+Math.round(Math.sin(a/9)*1.5),3,2,'#4a7a74');for(let i=0;i<30;i++)R(r()*160,72+r()*18,1,1,'#5a8a80');
+  for(let i=0;i<9;i++){const a=r()*160,h=10+r()*18;for(let y=0;y<h;y++)R(a+Math.round(Math.sin(y/3)*1.5),72-y,2,1,i%2?'#2a8a4a':'#3aa05a')}
+  [[20,74,'#ff7a9a'],[132,76,'#ffb05a'],[86,78,'#c07aff']].forEach(([a,b,c])=>{R(a,b-6,2,6,c);R(a-3,b-9,2,5,c);R(a+3,b-8,2,4,c);R(a-3,b-4,4,2,c)});
+  [[30,20],[110,50],[60,14]].forEach(([a,b])=>{R(a,b,5,2,'#ffd84a');R(a+5,b-1,2,4,'#ffd84a');R(a+1,b,1,1,'#120a1a')});for(let i=0;i<14;i++)R(r()*160,r()*70,2,2,'rgba(220,250,255,.6)')},
+ gA(x,R,bands,disk,tri,cloud,r){bands(['#24306a','#34488a','#4a64a8','#6a88c4','#94b0dc','#bcd0ec']);for(let i=0;i<6;i++)cloud(r()*150-10,40+r()*40,1+Math.round(r()));
+  const isl=(a,b,w,c,g)=>{R(a,b,w,3,g);for(let y=0;y<w/3;y++)R(a+y*1.5,b+3+y,w-y*3,1,c)};isl(10,30,30,'#5a5a7a','#5aa05a');isl(110,22,36,'#5a5a7a','#5aa05a');isl(70,48,18,'#4a4a6a','#4a904a');
+  let px=134,py=0;for(let s=0;s<6;s++){const nx=px+(r()-.5)*8;R(Math.min(px,nx),py,Math.abs(nx-px)+1,4,'#fff6a0');px=nx;py+=4}
+  for(let y=56;y<90;y++){R(0,y,24+(y-56)*.6,1,'#3a3a52');R(136-(y-56)*.6,y,40,1,'#3a3a52')}R(0,55,26,3,'#4aa04a');R(134,55,26,3,'#4aa04a');
+  R(0,74,160,16,'#2e2e44');R(0,72,160,3,'#4aa04a');for(let a=0;a<160;a+=5)R(a,71,2,2,'#6ac06a');
+  R(140,48,14,6,'#8a6a3a');R(142,46,10,2,'#a8884a');disk(145,46,2,'#f0f0e0');disk(150,46,2,'#f0f0e0');[[40,14],[50,18],[90,10]].forEach(([a,b])=>{R(a,b,2,1,'#1a1a3a');R(a+2,b+1,1,1,'#1a1a3a');R(a+3,b,2,1,'#1a1a3a')})},
+ gS(x,R,bands,disk,tri,cloud,r){bands(['#08000a','#12000e','#1c0012','#280016','#34001a'],70);for(let i=0;i<40;i++)R(r()*160,r()*60,1,1,i%3?'#5a1a2a':'#ff4a5a');
+  let cx=80;for(let y=4;y<64;y++){cx+=Math.round((r()-.5)*3);const w=Math.max(1,Math.round(10*Math.sin(Math.PI*(y-4)/60)));R(cx-w-2,y,w*2+4,1,'rgba(255,40,80,.25)');R(cx-w,y,w*2,1,'#ff2a4a');if(w>3)R(cx-w+3,y,(w-3)*2,1,'#1a0008')}
+  disk(80,34,26,'rgba(255,42,74,.06)');const rk=(a,b,w)=>{R(a,b,w,4,'#1a0a12');R(a+1,b+4,w-2,2,'#1a0a12');R(a+2,b+6,w-4,2,'#1a0a12');R(a,b,w,1,'#ff4a5a')};rk(20,24,14);rk(124,16,18);rk(36,48,10);rk(118,44,12);
+  [[14,12],[146,30],[60,10]].forEach(([a,b])=>{R(a,b,2,1,'#ff2a4a');R(a+4,b,2,1,'#ff2a4a')});R(0,66,160,24,'#14060c');for(let a=0;a<160;a+=4)R(a,65+Math.round(r()*2),4,2,'#24101a');
+  for(let k=0;k<5;k++){let a=r()*160,b=68;for(let s=0;s<8;s++){R(a,b,2,1,'#ff3a1a');a+=(r()-.5)*6;b+=2.5}}R(0,86,160,4,'#3a0a14')}
+});
+
+/* ---------- 3. Bingkai animasi watak: langkah kaki 2 frame & kelip mata ---------- */
+const HUMAN=t=>/^(m_|f_)/.test(t)||['short','spiky','long','tudung','hat','horn','elder','zombie','goblin','imp'].includes(t);
+function tgrid(tpl){return(TPL[tpl]||TPL.m_short).map(h=>{const r=(h+'........').slice(0,8);return[...r,...[...r].reverse()]})}
+function sprFrame(tpl,pal,f){if(!f||f==='a'||!TPL[tpl])return spr(tpl,pal);const key='F'+f+tpl+JSON.stringify(pal);if(sprCache[key])return sprCache[key];
+  const g=tgrid(tpl),n=g.length;
+  if(f==='b'||f==='c'){if(!HUMAN(tpl))return sprCache[key]=spr(tpl,pal);for(let x=0;x<16;x++){if(f==='b'?x>=8:x<8)continue;g[n-2][x]=g[n-1][x];g[n-1][x]='.'}}
+  else if(f==='k'){const r=g.findIndex(row=>row.join('').includes('we'));if(r<0)return sprCache[key]=spr(tpl,pal);
+    const cnt={};g[r].forEach(ch=>{if(!'.kwe'.includes(ch))cnt[ch]=(cnt[ch]||0)+1});const sk=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||'s';
+    for(let x=0;x<16;x++)if(g[r][x]==='w'||g[r][x]==='e'){g[r][x]=sk;if(g[r+1]&&(g[r+1][x]==='e'||g[r+1][x]==='w'))g[r+1][x]='k'}}
+  const c=document.createElement('canvas');c.width=16;c.height=n;const x=c.getContext('2d');
+  g.forEach((row,j)=>row.forEach((ch,i)=>{if(ch==='.')return;x.fillStyle=pal[ch]||DEF[ch]||'#f0f';x.fillRect(i,j,1,1)}));return sprCache[key]=c.toDataURL()}
+function lookOf(id){if(id==='p'){const l=S.look||CC;return{tpl:l.tpl,pal:cpal(l)}}if(id==='pet'){const P=typeof petD==='function'&&petD();return P?{tpl:P.tpl,pal:P.pal}:null}const n=NPC[id];return n?{tpl:n.tpl,pal:n.pal}:null}
+
+/* ---------- 4. Unit piksel: semua sprite guna gandaan integer (tiada kabur) ---------- */
+function artUnits(){const pl=$('play');if(!pl)return;const H=pl.clientHeight||innerHeight,ls=document.documentElement.classList.contains('ls');
+  const bwh=ls?Math.round(Math.max(118,Math.min(140,H*.34))):Math.round(Math.max(150,Math.min(210,H*.27))),A=H-bwh-(ls?44:60);
+  const n=1+Math.min(3,(S.party||[]).length)+(()=>{try{return S.screen==='play'&&petNow()?1:0}catch(e){return 0}})(),rows=Math.max(1,Math.ceil(n/2));
+  const wu=Math.max(3,Math.floor(Math.min(190,Math.max(60,H*.22))/20));
+  const pu=Math.max(2,Math.min(5,Math.floor((A-30)/(rows*21))));
+  const fu=Math.max(pu*2,Math.min(pu*3,Math.floor((A-40)/20),14)),fb=Math.max(fu,Math.min(fu+1,Math.floor((A-30)/20))),k=[wu,pu,fu,fb,bwh].join();
+  if(ART.uk===k)return;ART.uk=k;Object.assign(ART.u,{wu,pu,fu,fb,bwh});[['--wu',wu],['--pu',pu],['--fu',fu],['--fb',fb],['--bwh',bwh]].forEach(([a,v])=>pl.style.setProperty(a,v+'px'))}
+addEventListener('resize',()=>{artUnits();if(typeof walkOn==='function'&&walkOn())placeWalk()});
+
+/* ---------- 5. Prop piksel untuk mod jalan ---------- */
+const WD='#8a5a32',WL='#c08a50',WK2='#5a3418';
+const PROP={
+ lamp:()=>[9,36,pxc(9,36,R=>{R(3,8,3,25,OUTC);R(4,8,1,25,'#4a4a56');R(2,32,5,4,OUTC);R(3,32,3,2,'#4a4a56');R(1,0,7,1,OUTC);R(0,1,9,8,OUTC);R(1,2,7,5,'#ffe9a0');R(2,3,5,3,'#fff6d0');R(1,7,7,1,'#4a4a56')},'p-lamp'),{glow:[4.5,4]}],
+ torch:()=>[7,22,pxc(7,22,R=>{R(2,9,3,13,OUTC);R(3,9,1,13,WD);R(1,7,5,3,OUTC);R(2,7,3,2,'#6a6a7a');R(2,2,3,5,'#ff6a1a');R(3,0,1,3,'#ff6a1a');R(3,3,1,4,'#ffd040');R(1,4,1,3,'#ff3a1a');R(5,4,1,3,'#ff3a1a')},'p-torch'),{glow:[3.5,3,'#ff9a3a']}],
+ barrel:()=>[12,14,pxc(12,14,R=>{R(1,0,10,14,OUTC);R(0,2,12,10,OUTC);R(1,1,10,12,WD);R(2,1,2,12,WL);R(1,3,10,1,'#4a4a56');R(1,10,10,1,'#4a4a56');R(1,0,10,1,OUTC);R(3,1,6,1,'#5a3418')},'p-barrel')],
+ crate:()=>[12,12,pxc(12,12,R=>{R(0,0,12,12,OUTC);R(1,1,10,10,WL);R(1,1,10,1,'#e0b070');for(let i=1;i<11;i++)R(i,i,1,1,WK2);R(1,5,10,1,WK2)},'p-crate')],
+ flower:()=>[12,14,pxc(12,14,(R,D)=>{R(2,8,8,6,OUTC);R(3,8,6,5,'#b05a3a');R(3,8,6,1,'#d07a5a');D(6,5,4,'#2f8a3a');D(5,4,2,'#3aa04a');[[3,3,'#ff7ab0'],[8,2,'#ffd84a'],[6,6,'#fff'],[9,6,'#ff7ab0']].forEach(([a,b,c])=>R(a,b,2,2,c))},'p-flower')],
+ bench:()=>[20,10,pxc(20,10,R=>{R(0,0,20,3,OUTC);R(1,1,18,1,WL);R(0,4,20,3,OUTC);R(1,5,18,1,WD);R(2,7,2,3,OUTC);R(16,7,2,3,OUTC)},'p-bench')],
+ tree:(c1='#2f8a3a',c2='#4cb85a')=>[24,34,pxc(24,34,(R,D)=>{R(9,18,6,16,OUTC);R(10,18,4,16,'#6a4022');R(10,18,1,16,'#8a5a32');D(12,11,11,OUTC);D(12,11,10,c1);D(9,8,6,c2);D(16,13,5,c1);for(let i=0;i<6;i++)R(5+i*3,6+(i%3)*4,1,1,'#bff0a0')},'p-tree'+c1)],
+ bush:()=>[16,9,pxc(16,9,(R,D)=>{D(5,5,4,OUTC);D(11,5,4,OUTC);R(1,5,14,4,OUTC);D(5,5,3,'#2f8a3a');D(11,5,3,'#3aa04a');R(2,5,12,3,'#2f8a3a');R(4,3,1,1,'#ff7ab0');R(11,3,1,1,'#fff')},'p-bush')],
+ rock:(c='#7a7a8a')=>[14,9,pxc(14,9,R=>{R(2,0,9,1,OUTC);R(1,1,11,1,OUTC);R(0,2,14,7,OUTC);R(2,1,9,1,c);R(1,2,12,6,c);R(2,2,5,2,'rgba(255,255,255,.25)');R(1,7,12,1,'rgba(0,0,0,.25)')},'p-rock'+c)],
+ crys:(c='#5ef0ff')=>[14,16,pxc(14,16,R=>{const sp=(a,h,w)=>{for(let y=0;y<h;y++){const ww=Math.max(1,Math.round(w*y/h));R(a-ww/2-1,16-h+y,ww+2,1,OUTC);R(a-ww/2,16-h+y,ww,1,y<2?'#fff':c)}};sp(4,9,4);sp(9,15,5);sp(12,7,3)},'p-crys'+c)],
+ vend:()=>[12,22,pxc(12,22,R=>{R(0,0,12,22,OUTC);R(1,1,10,20,'#e0283c');R(2,2,8,9,'#bfe8ff');for(let i=0;i<3;i++)for(let j=0;j<2;j++)R(3+i*2,3+j*4,1,3,['#ffd84a','#6dff8a','#ff7ab0'][i]);R(2,13,5,2,OUTC);R(8,13,2,1,'#ffd84a');R(2,17,8,3,'#4a1018')},'p-vend')],
+ shelf:()=>[16,26,pxc(16,26,R=>{R(0,0,16,26,OUTC);R(1,1,14,24,'#4a2a1a');for(let y=2;y<24;y+=6){R(1,y+5,14,1,'#2a1a10');for(let a=2;a<14;a+=2)R(a,y+1,1+((a*y)%2),4,['#8a2a3a','#2a5a8a','#3a7a3a','#8a6a2a','#5a3a7a'][(a+y)%5])}},'p-shelf')],
+ pillar:(c='#8a8aa0')=>[12,30,pxc(12,30,R=>{R(0,0,12,4,OUTC);R(1,1,10,2,c);R(1,4,10,23,OUTC);R(2,4,8,23,c);R(3,4,1,23,'rgba(255,255,255,.3)');R(7,4,1,23,'rgba(0,0,0,.2)');R(0,26,12,4,OUTC);R(1,27,10,2,c)},'p-pillar'+c)],
+ anchor:()=>[14,18,pxc(14,18,R=>{R(6,0,3,15,OUTC);R(7,1,1,14,'#6a6a7a');R(4,2,7,3,OUTC);R(5,3,5,1,'#6a6a7a');R(0,11,3,4,OUTC);R(12,11,2,4,OUTC);R(1,14,12,3,OUTC);R(2,15,10,1,'#6a6a7a');R(1,12,1,2,'#6a6a7a');R(12,12,1,2,'#6a6a7a')},'p-anchor')],
+ tomb:()=>[12,16,pxc(12,16,R=>{R(2,0,8,1,OUTC);R(1,1,10,1,OUTC);R(0,2,12,14,OUTC);R(2,1,8,1,'#6a6a7a');R(1,2,10,13,'#6a6a7a');R(5,4,2,7,'#3a3a4a');R(3,6,6,2,'#3a3a4a');R(1,13,10,2,'#2a4a2a')},'p-tomb')],
+ bones:()=>[14,6,pxc(14,6,R=>{R(0,2,14,3,OUTC);R(1,3,12,1,'#e8e0c8');R(0,1,3,5,OUTC);R(11,1,3,5,OUTC);R(1,2,1,3,'#e8e0c8');R(12,2,1,3,'#e8e0c8')},'p-bones')],
+ flag:(c='#e0283c')=>[12,30,pxc(12,30,R=>{R(1,0,2,30,OUTC);R(2,0,1,30,'#d8d8e0');R(3,2,9,8,OUTC);R(3,3,8,6,c);R(5,5,3,2,'#ffd84a')},'p-flag'+c)]
+};
+/* prop khas di belakang NPC hub */
+const PROP2={
+ shop:()=>[30,28,pxc(30,28,R=>{R(2,6,2,22,OUTC);R(26,6,2,22,OUTC);R(0,2,30,1,OUTC);for(let i=0;i<30;i+=4){R(i,3,4,6,(i/4)%2?'#fff':'#ff6ab0');R(i,9,4,2,(i/4)%2?'#fff':'#ff6ab0');R(i+1,11,2,1,(i/4)%2?'#ddd':'#d04a90')}
+   R(0,19,30,1,OUTC);R(1,20,28,7,WD);R(1,20,28,1,WL);R(0,27,30,1,OUTC);R(0,20,1,7,OUTC);R(29,20,1,7,OUTC);for(let i=4;i<28;i+=6)R(i,22,1,5,WK2);
+   ['#ff4a5a','#4aa0ff','#6dff8a','#ffd84a','#c07aff'].forEach((c,i)=>{R(4+i*5,14,4,5,OUTC);R(5+i*5,15,2,4,c);R(5+i*5,15,1,1,'#fff');R(5+i*5,13,2,1,'#ddd')})},'q-shop')],
+ food:()=>[32,30,pxc(32,30,R=>{R(1,3,30,4,OUTC);R(2,4,28,2,'#5a2a1a');R(3,7,2,23,OUTC);R(27,7,2,23,OUTC);for(let i=0;i<5;i++){R(6+i*4,7,3,9,OUTC);R(6+i*4,7,3,8,'#e0283c')}R(14,10,3,3,'#fff');
+   [2,29].forEach(a=>{R(a-2,8,5,1,OUTC);R(a-2,9,5,6,OUTC);R(a-1,9,3,5,'#ff5a3a');R(a-1,11,3,1,'#ffd040')});
+   R(1,20,30,1,OUTC);R(2,21,28,8,WD);R(2,21,28,1,WL);R(1,29,30,1,OUTC);R(18,16,9,5,OUTC);R(19,17,7,3,'#6a6a7a');R(19,17,7,1,'#9a9aaa');R(20,13,1,2,'#fff');R(23,12,1,3,'#fff');R(6,18,6,3,'#fff');R(7,17,4,1,'#ffd040')},'q-food'),{glow:[2,11,'#ff6a3a']}],
+ smith:()=>[30,28,pxc(30,28,R=>{R(1,4,14,24,OUTC);R(2,5,12,22,'#6a5a5a');for(let y=6;y<26;y+=4)for(let a=2+((y/4)%2)*3;a<14;a+=6)R(a,y,5,1,'#4a3a3a');R(4,14,8,8,OUTC);R(5,15,6,6,'#ff5a1a');R(6,17,4,4,'#ffd040');R(7,19,2,2,'#fff6b0');
+   R(4,0,8,5,OUTC);R(5,0,6,5,'#4a3a3a');R(16,18,13,1,OUTC);R(16,19,13,3,'#5a5a6a');R(17,19,11,1,'#9a9aaa');R(20,22,5,3,'#4a4a56');R(18,25,9,3,OUTC);R(19,25,7,2,'#3a3a46');R(27,8,1,10,WD);R(25,7,5,3,'#7a7a8a')},'q-smith'),{glow:[8,18,'#ff7a2a']}],
+ inn:()=>[24,30,pxc(24,30,(R,D)=>{R(2,2,2,28,OUTC);R(3,2,1,28,WD);R(2,4,20,2,OUTC);R(7,6,1,3,OUTC);R(17,6,1,3,OUTC);R(5,9,15,11,OUTC);R(6,10,13,9,WL);R(6,10,13,1,'#e0b070');
+   R(8,15,9,2,'#fff');R(8,14,3,1,'#ff9ab0');R(8,13,1,5,WK2);R(16,13,1,5,WK2);R(14,11,2,2,'#ffe066');R(10,24,6,5,OUTC);R(11,24,4,4,'#a0503a');D(13,22,2,'#3a9a4a');R(12,20,2,2,'#ff7ab0')},'q-inn')],
+ quest:()=>[28,28,pxc(28,28,R=>{R(3,8,2,20,OUTC);R(23,8,2,20,OUTC);R(0,4,28,3,OUTC);R(1,5,26,1,'#7a3a1a');R(1,7,26,15,OUTC);R(2,8,24,13,WD);
+   [[4,10,6,5,'#f0e8d0'],[11,9,5,7,'#fff6c0'],[18,10,6,4,'#f0e8d0'],[5,16,5,4,'#ffd0d0'],[13,17,7,3,'#f0e8d0'],[21,15,3,5,'#fff6c0']].forEach(([a,b,w,h,c])=>{R(a,b,w,h,c);R(a+(w>>1),b,1,1,'#e0283c');for(let y=b+2;y<b+h-1;y+=2)R(a+1,y,w-2,1,'#9a8a7a')})},'q-quest')],
+ mini:()=>[30,32,pxc(30,32,(R,D)=>{[[5,4,'#ff4a7a'],[12,1,'#ffd84a'],[19,4,'#6ad5ff'],[25,2,'#6dff8a']].forEach(([a,b,c])=>{R(a,b+6,1,8,'#ddd');D(a,b+3,3,OUTC);D(a,b+3,2,c);R(a-1,b+2,1,1,'#fff')});
+   R(0,14,30,2,OUTC);for(let i=0;i<30;i+=5)R(i,16,5,3,(i/5)%2?'#fff':'#3a6aff');R(0,19,30,1,OUTC);R(1,20,28,12,WL);R(0,20,1,12,OUTC);R(29,20,1,12,OUTC);D(15,25,4,OUTC);D(15,25,3,'#fff');D(15,25,2,'#e0283c');R(15,25,1,1,'#fff')},'q-mini')],
+ pet:()=>[32,22,pxc(32,22,R=>{for(let y=0;y<7;y++){R(9-y-1,y,2+2*y+2,1,OUTC);if(y)R(9-y,y,2+2*y,1,'#c0402a')}R(2,7,14,1,OUTC);R(3,8,12,11,WL);R(2,8,1,11,OUTC);R(15,8,1,11,OUTC);R(7,11,4,8,'#3a2014');
+   for(let a=17;a<32;a+=4){R(a,10,3,12,OUTC);R(a+1,11,1,11,'#e8d8b0')}R(17,13,15,2,'#e8d8b0');R(17,18,15,2,'#e8d8b0');R(19,19,8,3,'#e8c84a');R(0,21,32,1,OUTC)},'q-pet')]
+};
+/* ikon tempat (ganti emoji) */
+const portalF=(c,f)=>pxc(24,32,(R,D)=>{const cx=12,cy=14,ry=13,rx=10,el=(rx2,ry2,col)=>{for(let y=-ry2;y<=ry2;y++){const w=Math.round(rx2*Math.sqrt(1-(y*y)/(ry2*ry2)));R(cx-w,cy+y,w*2,1,col)}};
+  el(rx+1,ry+1,OUTC);el(rx,ry,c);el(rx-2,ry-2,'#0a0a18');for(let i=0;i<10;i++){const a=i/10*6.283+f*.63,rr=.55+((i%3)*.15);R(cx+Math.cos(a)*(rx-3)*rr-1,cy+Math.sin(a)*(ry-3)*rr-1,2,2,i%2?c:'#ffffff')}R(cx-1,cy-1,2,2,'#fff');
+  R(3,27,18,1,OUTC);R(2,28,20,4,OUTC);R(3,28,18,2,'#6a6a7a');R(3,28,18,1,'#9a9aaa')},'portal'+c+f);
+const crystalF=f=>pxc(20,30,R=>{const top=1,mid=11,bot=22;for(let y=top;y<=bot;y++){const hw=y<=mid?Math.round((y-top)/(mid-top)*6)+1:Math.round((bot-y)/(bot-mid)*6)+1;R(10-hw-1,y,1,1,OUTC);R(10+hw,y,1,1,OUTC);R(10-hw,y,hw,1,'#e0a0ff');R(10,y,hw,1,'#9a4ae0')}
+  R(9,top-1,2,1,OUTC);R(9,bot+1,2,1,OUTC);R(7,6,1,4,'#fff');R(8,5,1,1,'#fff');R(12,14,1,4,'#d080ff');
+  if(f){R(2,4,1,3,'#fff');R(1,5,3,1,'#fff');R(17,15,1,3,'#fff');R(16,16,3,1,'#fff')}else{R(16,3,1,3,'#fff');R(15,4,3,1,'#fff');R(3,17,1,1,'#fff')}
+  R(4,24,12,1,OUTC);R(4,25,12,3,OUTC);R(5,25,10,2,'#8a8aa0');R(5,25,10,1,'#c8c8e0');R(3,28,14,2,OUTC);R(4,28,12,1,'#5a5a70')},'crystal'+f);
+const ICONS={
+ gate:()=>[32,32,pxc(32,32,R=>{R(1,6,8,26,OUTC);R(2,7,6,25,'#a8a0b0');R(23,6,8,26,OUTC);R(24,7,6,25,'#a8a0b0');for(let y=9;y<32;y+=4){R(2,y,6,1,'#7a7088');R(24,y,6,1,'#7a7088')}
+   R(1,2,30,6,OUTC);R(2,3,28,4,'#b8b0c0');for(let a=3;a<30;a+=5)R(a,3,1,4,'#7a7088');for(let a=1;a<31;a+=6){R(a,0,4,3,OUTC);R(a+1,1,2,2,'#b8b0c0')}
+   R(9,8,14,24,'#7ad0ff');R(9,22,14,10,'#4cc85a');R(13,22,6,10,'#d8b878');R(9,8,3,24,WD);R(20,8,3,24,WD);R(9,8,1,24,OUTC);R(22,8,1,24,OUTC);R(14,8,4,6,OUTC);R(15,8,2,5,'#e0283c');R(15,10,2,1,'#ffd84a')},'i-gate')],
+ sign:()=>[20,26,pxc(20,26,R=>{R(9,6,2,20,OUTC);R(9,6,1,20,WD);R(2,2,16,7,OUTC);R(3,3,14,5,WL);R(0,4,3,3,OUTC);R(1,5,1,1,WL);R(5,4,9,1,WK2);R(5,6,7,1,WK2);R(4,11,14,6,OUTC);R(5,12,12,4,'#a87840');R(17,13,3,2,OUTC);R(6,13,8,1,WK2);R(6,22,8,4,'#3a9a4a');R(5,24,10,2,'#2f8a3a')},'i-sign')],
+ star:()=>[22,32,pxc(22,32,R=>{R(3,2,2,28,OUTC);R(4,2,1,28,'#d8d8e0');R(2,0,4,3,'#ffd84a');R(5,4,16,12,OUTC);R(5,5,15,10,'#2a3aa8');
+   ['...y...','..yyy..','yyyyyyy','.yyyyy.','.yy.yy.'].forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='y')R(9+i,7+j,1,1,'#ffe24a')}));R(0,29,8,3,OUTC);R(1,29,6,2,'#7a7088')},'i-star')],
+ exam:()=>[28,28,pxc(28,28,R=>{R(3,8,2,20,OUTC);R(23,8,2,20,OUTC);R(0,4,28,3,OUTC);R(1,5,26,1,'#2a3aa8');R(1,7,26,15,OUTC);R(2,8,24,13,'#3a5a3a');R(6,10,16,10,'#fff6e0');for(let y=12;y<19;y+=2)R(8,y,10,1,'#9a8a7a');R(17,11,4,3,'#e0283c')},'i-exam')]
+};
+const BUBBLE=()=>gpx(['.wwwwwwww.','wwwwwwwwww','wwkwwkwwkw','wwwwwwwwww','.wwwwwwww.','...ww.....','..w.......'],{w:'#fff',k:'#120a1a'},'bub',1);
+
+/* tanah, lapisan depan, awan */
+const GTILE={
+ town:R=>{R(0,0,16,16,'#c8b898');R(0,0,16,3,'#9a9080');R(0,3,16,1,'#6a6050');for(let y=4;y<16;y+=4)for(let a=((y/4)%2)*4-4;a<16;a+=8){R(a,y,7,3,'#d8c8a8');R(a,y+3,8,1,'#a89878')}},
+ field:R=>{R(0,0,16,16,'#3aa84a');R(0,0,16,2,'#2a8a3a');for(let i=0;i<8;i++)R((i*7)%16,3+(i*5)%12,1,2,'#2a8a3a');R(4,8,1,1,'#ffe24a');R(12,13,1,1,'#ff9ad0');R(9,4,6,1,'#4cc85a')},
+ city:R=>{R(0,0,16,16,'#5a5a68');R(0,0,16,3,'#8a8a96');R(0,3,16,1,'#3a3a46');for(let y=4;y<16;y+=6)R(0,y+5,16,1,'#4a4a56');R(7,4,1,12,'#4a4a56');R(15,4,1,12,'#4a4a56')},
+ cave:R=>{R(0,0,16,16,'#24243a');R(0,0,16,2,'#3a3a58');for(let i=0;i<6;i++)R((i*5)%15,3+(i*7)%12,2,1,'#34345a');R(11,9,1,1,'#5ef0ff')},
+ volcano:R=>{R(0,0,16,16,'#2a1a1a');R(0,0,16,2,'#4a2a22');R(2,6,5,1,'#ff5a1a');R(6,7,1,3,'#ff5a1a');R(10,12,5,1,'#ff8a2a');R(9,4,3,1,'#3a2420');R(1,11,3,1,'#3a2420')},
+ library:R=>{R(0,0,16,16,'#16304a');R(0,0,16,2,'#2a4a66');R(0,7,16,1,'#0e2236');R(7,2,1,5,'#0e2236');R(15,8,1,8,'#0e2236');R(3,10,1,1,'#5ad0ff')},
+ port:R=>{R(0,0,16,16,'#8a5a32');R(0,0,16,2,'#c08a50');for(let y=2;y<16;y+=4)R(0,y+3,16,1,'#5a3418');R(5,3,1,1,'#3a2014');R(12,7,1,1,'#3a2014');R(3,11,1,1,'#3a2014')},
+ arena:R=>{R(0,0,16,16,'#d8b878');R(0,0,16,2,'#7a5a3a');for(let i=0;i<7;i++)R((i*9)%16,3+(i*5)%12,1,1,'#b8985a')},
+ tower:R=>{R(0,0,16,16,'#6a6a80');R(0,0,16,2,'#8a8aa0');for(let y=2;y<16;y+=5){R(0,y+4,16,1,'#4a4a60');R(((y/5)%2)*8+3,y,1,5,'#4a4a60')}},
+ castle:R=>{R(0,0,16,16,'#2a1626');R(0,0,16,2,'#4a2a3a');R(0,8,16,1,'#1a0a16');R(8,2,1,6,'#1a0a16');R(3,12,4,1,'#ff3a4a')},
+ dark:R=>{R(0,0,16,16,'#16080e');R(0,0,16,2,'#2a1018');R(3,6,4,1,'#ff3a1a');R(6,7,1,2,'#ff3a1a');R(11,12,3,1,'#7a1a24')},
+ forest:R=>{R(0,0,16,16,'#1a3418');R(0,0,16,2,'#24481e');for(let i=0;i<7;i++)R((i*7)%16,3+(i*5)%12,1,2,'#2a5a22');R(5,9,3,1,'#4a3a22')},
+ snow:R=>{R(0,0,16,16,'#bcdcee');R(0,0,16,2,'#e8f6ff');for(let i=0;i<6;i++)R((i*5)%15,4+(i*7)%11,2,1,'#9ac0d8')},
+ sand:R=>{R(0,0,16,16,'#3a6a6a');R(0,0,16,2,'#4a7a74');for(let i=0;i<6;i++)R((i*5)%15,4+(i*7)%11,1,1,'#5a8a80')},
+ subway:R=>{R(0,0,16,16,'#4a4a52');R(0,0,16,2,'#d8b830');R(0,2,16,1,'#1a1a1a');R(0,9,16,1,'#3a3a42');R(8,3,1,6,'#3a3a42')},
+ sky:R=>{R(0,0,16,16,'#3a3a52');R(0,0,16,3,'#4aa04a');R(0,3,16,1,'#2a7a34');R(4,8,3,1,'#2e2e44');R(11,12,3,1,'#2e2e44')}
+};
+const GMAP={town:'town',field:'field',city:'city',cave:'cave',volcano:'volcano',library:'library',port:'port',arena:'arena',tower:'tower',castle:'castle',gS:'dark',gE:'forest',gD:'subway',gC:'snow',gB:'sand',gA:'sky',camp:'forest',sunset:'field',festival:'city',heaven:'sky'};
+const FRONT={
+ town:R=>{R(0,4,32,4,'#1e5a2a');for(let a=0;a<32;a+=8){R(a+1,2,6,3,'#2a6a34');R(a+3,1,2,1,'#2a6a34')}R(4,3,1,1,'#ff7ab0');R(20,2,1,1,'#ffe24a')},
+ field:R=>{for(let a=0;a<32;a+=3){const h=3+(a*7)%5;R(a,8-h,1,h,'#1e6a2a');R(a+1,9-h+1,1,h-1,'#2a7a34')}R(10,2,2,2,'#ff9ad0');R(25,3,2,2,'#ffe24a')},
+ city:R=>{R(0,2,32,1,'#1a1a22');R(0,5,32,1,'#1a1a22');for(let a=0;a<32;a+=8)R(a,1,2,7,'#1a1a22')},
+ cave:R=>{for(let a=0;a<32;a+=8){const h=4+(a%5);for(let y=0;y<h;y++)R(a+3-Math.floor(y/2),8-h+y,1+y,1,'#0e0e1c')}},
+ volcano:R=>{for(let a=0;a<32;a+=10){R(a,4,7,4,'#1a0a0a');R(a+1,3,5,1,'#1a0a0a');R(a+2,3,2,1,'#ff5a1a')}},
+ port:R=>{R(0,3,32,1,'#c8a878');for(let a=0;a<32;a+=16)R(a,1,3,7,'#3a2014')},
+ dark:R=>{for(let a=0;a<32;a+=6){R(a,5,4,3,'#0a0206');R(a+1,4,2,1,'#0a0206')}R(9,6,2,1,'#ff2a4a')}
+};
+const FMAP={town:'town',field:'field',city:'city',cave:'cave',volcano:'volcano',port:'port',castle:'dark',gS:'dark',gE:'field',gD:'city',gC:'cave',tower:'field',arena:'town',library:'cave'};
+const FILL={town:['lamp','flower','barrel','lamp','bench','crate'],field:['tree','bush','rock','tree','flower'],city:['lamp','vend','barrel','lamp'],cave:['crys','rock','torch','crys'],volcano:['rock:#4a2a22','torch','bones','rock:#3a1a1a'],
+ library:['shelf','pillar:#4a6a8a','torch'],port:['barrel','anchor','crate','lamp'],arena:['torch','flag','torch','flag:#3a6aff'],tower:['pillar','crys:#ffe066','pillar'],castle:['tomb','torch','tree:#2a1a2a:#3a2a3a','tomb'],gS:['rock:#2a0a14','crys:#ff2a4a','bones']};
+const NIGHT=new Set(['city','castle','gS','gE','gD','camp','festival','volcano','cave','library','gC','gB','smithy','tavern']);
+const AMB={town:'petal',field:'petal',sunset:'petal',city:'dust',cave:'spark',arena:'dust',library:'bubble',volcano:'ember',tower:'spark',castle:'ember',gS:'ember',gE:'firefly',gD:'wisp',gC:'snow',gB:'bubble',gA:'dust',camp:'firefly',festival:'firefly',heaven:'spark',smithy:'ember',guild:'dust',shop:'dust',inn:'dust',tavern:'dust',port:'dust'};
+const DAYC=new Set(['town','field','port','tower','arena','gA','heaven']);
+function propHTML(spec,x,extra){const [nm,...args]=String(spec).split(':');const f=PROP[nm]||PROP2[nm]||ICONS[nm];if(!f)return'';const [w,h,u,o]=f(...args.map(a=>a.startsWith('#')?a:'#'+a));const night=NIGHT.has(lastBg);
+  const g=o&&o.glow?`<i class="aglow${night?' n':''}" style="left:calc(var(--wu)*${o.glow[0]});top:calc(var(--wu)*${o.glow[1]});${o.glow[2]?'--gc:'+o.glow[2]:''}"></i>`:'';
+  return `<div class="wprop ${extra||''}" style="left:${Math.round(x)}px;--w:${w};--h:${h}"><img class="px" src="${u}" alt="">${g}</div>`}
+const ambHTML=(t,n)=>{if(!t||RM())return'';let h='';for(let i=0;i<n;i++)h+=`<i class="am ${t}" style="left:${(Math.random()*100).toFixed(1)}%;top:${(t==='snow'||t==='petal'?-5:t==='ember'||t==='bubble'?60+Math.random()*40:10+Math.random()*70).toFixed(1)}%;animation-delay:${(-Math.random()*8).toFixed(2)}s;animation-duration:${(5+Math.random()*6).toFixed(2)}s"></i>`;return h};
+const cloudPx=()=>pxc(24,8,R=>{R(4,2,14,4,'#fff');R(7,0,7,2,'#fff');R(2,4,20,3,'#fff');R(3,7,18,1,'#d8e8ff')},'cloud');
+const BUNT=()=>pxc(16,8,R=>{R(0,0,16,1,'#5a3418');[['#ff4a7a',0],['#ffe24a',5],['#4a9aff',10]].forEach(([c,a])=>{for(let y=0;y<5;y++)R(a+Math.floor(y/2),1+y,5-Math.floor(y/2)*2,1,c)})},'bunt');
+const gtileURL=bg=>{const k=GMAP[bg]||'town';return pxc(16,16,GTILE[k]||GTILE.town,'gt'+k)};
+
+/* ---------- 6. Mod jalan: parallax, prop, NPC idle, langkah kaki ---------- */
+function artWalkDeco(){const w=$('walk');if(!w||w.hidden)return;const ww=w.querySelector('.wworld');if(!ww||ww.dataset.art===w.dataset.k)return;ww.dataset.art=w.dataset.k;
+  const bg=lastBg||'town',hub=S.view==='hub',pw=$('play').clientWidth||800,W=WK.W,sp=WK.sp;
+  ww.style.backgroundImage='none';w.querySelectorAll('.wfar,.wfront,.wamb').forEach(e=>e.remove());
+  const far=document.createElement('div');far.className='wfar';far.style.width=Math.ceil(pw+(W-pw)*.35+8)+'px';far.style.backgroundImage=`url(${paint(bg)})`;
+  if(DAYC.has(bg)&&!RM())far.innerHTML=[0,1,2].map(i=>`<img class="px wcl" src="${cloudPx()}" alt="" style="left:${12+i*31}%;top:${6+i*7}%;animation-delay:${-i*7}s">`).join('');
+  w.insertBefore(far,ww);
+  let h=`<div class="wgnd" style="background-image:url(${gtileURL(bg)})"></div>`;
+  if(hub)h+=`<div class="wbunt" style="background-image:url(${BUNT()})"></div>`;
+  const HP={gaban:'quest',mio:'shop',chef:'food',borin:'smith',okami:'inn',kiko:'mini',haru:'pet'};
+  if(hub)sp.forEach(s=>{if(HP[s.k])h+=propHTML(HP[s.k],s.x,'back')});
+  const fl=hub?['lamp']:(FILL[bg]||FILL.town),xs=[0,...sp.map(s=>s.x),W];
+  for(let i=1;i<xs.length;i++){const a=xs[i-1],b=xs[i];if(b-a<230)continue;h+=propHTML(fl[i%fl.length],(a+b)/2)}
+  ww.insertAdjacentHTML('afterbegin',h);
+  ww.querySelectorAll('.wsp').forEach(el=>{const s=sp[+el.dataset.i];if(!s)return;const ic=el.querySelector('.wic');
+    const bub=el.querySelector('.wbub');if(bub)bub.innerHTML=`<img class="px" src="${BUBBLE()}" alt="">`;
+    if(ic){let k=s.d&&s.d.v==='map'?(hub?'gate':'sign'):s.d&&s.d.hunt!==undefined?'portal':s.d&&s.d.main?'star':s.d&&s.d.v==='gacha'?'crystal':s.d&&s.d.exam?'exam':null;if(!k)return;
+      let fr,wd,ht;if(k==='portal'){const c=({E:'#5a7aff',D:'#3adf7a',C:'#3ae0ff',B:'#a060ff',A:'#ff8a2a',S:'#ff2a4a'})[s.gate]||'#5a7aff';fr=[0,1,2,3].map(f=>portalF(c,f));wd=24;ht=32}
+      else if(k==='crystal'){fr=[crystalF(0),crystalF(1)];wd=20;ht=30}else{const r=ICONS[k]();wd=r[0];ht=r[1];fr=[r[2]]}
+      const im=document.createElement('img');im.className='px wpi'+(k==='portal'?' por':k==='crystal'?' cry':'');im.alt='';im.src=fr[0];im.style.setProperty('--w',wd);im.style.setProperty('--h',ht);im._fr=fr;ic.replaceWith(im)}
+    else{const im=el.querySelector('img:not(.wpi)');if(im&&s.k){im.classList.add('wnpc');im._id=s.k}}});
+  const ft=FMAP[bg];if(ft){const fr=document.createElement('div');fr.className='wfront';fr.style.width=Math.ceil(pw+(W-pw)*1.3+8)+'px';fr.style.backgroundImage=`url(${pxc(32,8,FRONT[ft],'fr'+ft)})`;w.insertBefore(fr,ww.nextSibling)}
+  const am=document.createElement('div');am.className='wamb';am.innerHTML=ambHTML(AMB[bg],14);w.insertBefore(am,ww.nextSibling);
+  const me=$('wme');if(me)me._id='p';w.querySelectorAll('.wfol').forEach(f=>f._id=f.dataset.f);
+  placeWalk()}
+{const _rw=renderWalk;renderWalk=function(){artUnits();const r=_rw.apply(this,arguments);try{artWalkDeco()}catch(e){console.warn('art walk',e)}return r}}
+{const _pw=placeWalk;placeWalk=function(){const r=_pw.apply(this,arguments);const w=$('walk');if(!w||w.hidden)return r;const pw=$('play').clientWidth,cam=Math.max(0,Math.min(WK.W-pw,S.wx-pw/2));
+  const f=w.querySelector('.wfar');if(f)f.style.transform=`translateX(${-Math.round(cam*.35)}px)`;const fr=w.querySelector('.wfront');if(fr)fr.style.transform=`translateX(${-Math.round(cam*1.3)}px)`;return r}}
+/* detik animasi: langkah kaki, kelip mata, portal & kristal */
+function artTick(){ART.tick++;const t=ART.tick,w=$('walk');if(!w||w.hidden||document.hidden)return;const mv=!!WK.dir&&walkOn();
+  const setF=(el,f)=>{if(el._f===f)return;const L=lookOf(el._id);if(!L)return;el._f=f;el.src=sprFrame(L.tpl,L.pal,f)};
+  const seq=['a','b','a','c'];
+  [$('wme'),...w.querySelectorAll('.wfol')].forEach((el,i)=>{if(!el||!el._id)return;if(mv)setF(el,seq[(t+i)%4]);else setF(el,el._bk>0?'k':'a');if(el._bk>0)el._bk--;else if(!mv&&Math.random()<.012)el._bk=1});
+  w.querySelectorAll('img.wnpc').forEach(el=>{if(el._bk>0){el._bk--;if(!el._bk)setF(el,'a')}else if(Math.random()<.015){el._bk=1;setF(el,'k')}
+    if(!RM()&&Math.random()<.006&&!el.classList.contains('hop')){el.classList.add('hop');setTimeout(()=>el.classList.remove('hop'),520)}});
+  w.querySelectorAll('img.wpi').forEach(el=>{const fr=el._fr;if(fr&&fr.length>1){const n=(el.classList.contains('cry')?Math.floor(t/4):t)%fr.length;if(el._n!==n){el._n=n;el.src=fr[n]}}})}
+setInterval(artTick,140);
+
+/* ---------- 7. Ikon status piksel ---------- */
+const STI={
+ burn:[['...r...','..rr.r.','..ryrr.','.rryyr.','.ryyyrr','rryywyr','.rywwr.'],{r:'#ff4a1a',y:'#ffd040',w:'#fff6b0'}],
+ poison:[['...g...','..ggg..','.ggggg.','gkgggkg','ggggggg','.gkkkg.','..ggg..'],{g:'#a05aff',k:'#2a0a3a'}],
+ freeze:[['c..c..c','.c.c.c.','..ccc..','cccwccc','..ccc..','.c.c.c.','c..c..c'],{c:'#6ad5ff',w:'#fff'}],
+ stun:[['...y...','...y...','yyyyyyy','.yywyy.','..yyy..','.yy.yy.','y.....y'],{y:'#ffe24a',w:'#fff'}],
+ dizzy:[['.ppppp.','p.....p','p.ppp.p','p.p.p.p','p.p...p','p..ppp.','.p.....'],{p:'#ff9ad0'}],
+ sleep:[['bbbbbbb','.....b.','....b..','...b...','..b....','.b.....','bbbbbbb'],{b:'#9aa0ff'}]
+};
+const stIcon=k=>STI[k]?gpx(STI[k][0],STI[k][1],'st-'+k,1):'';
+function stOverlay(host,st){if(!host||!host.classList)return;const ks=Object.keys(st||{}).filter(k=>st[k]>0&&STI[k]);
+  ['burn','poison','freeze','stun','dizzy','sleep'].forEach(k=>host.classList.toggle('st-'+k,ks.includes(k)));
+  let o=host.querySelector(':scope > .stfx');if(!ks.length){if(o)o.remove();return}if(!o){o=document.createElement('div');host.append(o)}o.className='stfx art';
+  const key=ks.map(k=>k+st[k]).join();if(o.dataset.k===key)return;o.dataset.k=key;
+  const fxh=k=>{const ic=`<img class="px" src="${stIcon(k)}" alt="">`;
+    if(k==='burn')return `<span class="sx burn">${ic}${ic}${ic}</span>`;if(k==='poison')return `<span class="sx pois"><i></i><i></i><i></i></span>`;
+    if(k==='freeze')return `<span class="sx frz">${ic}${ic}</span>`;if(k==='sleep')return `<span class="sx zz">${ic}${ic}</span>`;return `<span class="sx orb">${ic}${ic}${ic}</span>`};
+  o.innerHTML=`<div class="sticons">${ks.map(k=>`<span class="sti" style="--c:${STX[k][2]}" title="${STX[k][1]}"><img class="px" src="${stIcon(k)}" alt="${STX[k][1]}"><b>${st[k]}</b></span>`).join('')}</div>${ks.map(fxh).join('')}`}
+
+/* ---------- 8. Nombor DAMAGE / MISS / CRITICAL ---------- */
+function hitFlash(el){if(!el||RM())return;el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}
+document.addEventListener('animationend',e=>{if(e.animationName==='artHit')e.target.classList.remove('hit')});
+function pop(t,cls,host){host=host||$('foe');if(!host)return;const s=String(t);let k=cls||'',h,m;
+  if((m=s.match(/^CRITICAL!\s*(\d+)$/))){k='c';h=`<small>CRITICAL!</small><b>${m[1]}</b>`}
+  else if(s==='MISS'){k='m';h='<b>MISS</b>'}
+  else if(/^\+\d+$/.test(s)){k='h';h=`<b>${s}</b>`}
+  else if(/^\d+$/.test(s))h=k==='c'?`<small>CRITICAL!</small><b>${s}</b>`:`<b>${s}</b>`;
+  else{const st=Object.keys(STX).find(q=>s.startsWith(STX[q][0]));if(st){const rest=s.slice(STX[st][0].length).trim();k='s';h=`<img class="px" src="${stIcon(st)}" alt=""><b style="color:${STX[st][2]}">${esc(rest)}</b>`}else h=`<b>${esc(s)}</b>`}
+  const n=host.querySelectorAll(':scope > .dmg').length,d=document.createElement('div');d.className='dmg art '+k;d.innerHTML=h;
+  d.style.setProperty('--dx',(((n%3)-(n?1:0))*28)+'px');d.style.setProperty('--dy',(-n*16)+'px');host.append(d);setTimeout(()=>d.remove(),1300);
+  if(host.classList&&host.classList.contains('ch')&&(/^\d+$/.test(s)||k==='c'))hitFlash(host.querySelector('img'))}
+
+/* ---------- 9. Animasi skill piksel: bola api, petir, ais, tetakan ---------- */
+const fxU=()=>Math.max(3,Math.round(rectOf().h/170));
+const FB=()=>pxc(36,12,(R,D)=>{for(let f=0;f<3;f++){const o=f*12,rr=rnd(7+f*13);for(let i=0;i<7;i++){const a=o+Math.floor(rr()*5),b=3+Math.floor(rr()*6);R(a,b,1+Math.floor(rr()*2),1,i%2?'#ffd040':'#ff6a1a')}
+  D(o+7,6,4,'#c0201a');D(o+7,6,3,'#ff6a1a');D(o+7,6,2,'#ffd040');R(o+7,5,2,2,'#fff6b0');R(o+5+f%2,2,1,1,'#ffd040')}},'fx-fb');
+const EXPL=()=>pxc(120,24,R=>{const rr=rnd(99);for(let f=0;f<5;f++){const o=f*24,rad=[4,7,10,11,11][f];for(let y=-12;y<12;y++)for(let x=-12;x<12;x++){const d=Math.sqrt(x*x+y*y)+rr()*2.2;
+    let c=null;if(f<3){if(d<rad*.45)c='#fff6b0';else if(d<rad*.75)c='#ffd040';else if(d<rad)c='#ff6a1a';else if(d<rad+1.2)c='#c0201a'}else if(f===3){if(d>rad-3&&d<rad)c=rr()<.6?'#ff6a1a':'#c0201a';else if(d<rad-3&&rr()<.15)c='#ffd040'}else if(d>rad-2&&d<rad+1&&rr()<.35)c='#6a6a7a';
+    if(c)R(o+12+x,12+y,1,1,c)}}},'fx-ex');
+const SHARD=()=>gpx(['..w..','.wwc.','.wwc.','wwwcc','wwccc','wwccc','.wcc.','.wcc.','..c..'],{w:'#e8fbff',c:'#6ad5ff'},'fx-sh',1);
+const ICEB=()=>pxc(72,24,R=>{const sp=[[12,16,4],[7,10,3],[17,11,3],[4,6,2],[20,7,2],[10,13,3],[15,9,2],[2,4,2],[22,5,2]];for(let f=0;f<3;f++){const o=f*24;sp.slice(0,3+f*3).forEach(([a,h,w])=>{for(let y=0;y<h;y++){const ww=Math.max(1,Math.round(w*2*y/h));R(o+a-ww/2-1,23-h+y,ww+2,1,'#1a3a6a');R(o+a-ww/2,23-h+y,ww,1,y<2?'#fff':(y%3?'#9ae8ff':'#c8f6ff'))}})}},'fx-ib');
+const SLASH=()=>pxc(128,32,R=>{for(let f=0;f<4;f++){const o=f*32,end=(f+1)/4;for(let t=0;t<=end;t+=.008){const ang=(-160+t*200)*Math.PI/180,lead=end-t<.12,th=lead?3:(t>end-.4?2:1);
+    for(let k=0;k<th;k++){const r=12-k;R(o+16+Math.cos(ang)*r,16+Math.sin(ang)*r,1,1,lead?'#ffffff':k?'#bfe0ff':'#6ab0ff')}}}},'fx-sl');
+function fxSprite(url,fw,fh,U,css){return fxEl('',Object.assign({left:'0px',top:'0px',width:fw*U+'px',height:fh*U+'px',backgroundImage:`url(${url})`,backgroundRepeat:'no-repeat',imageRendering:'pixelated'},css||{}))}
+function playSheet(el,n,dur,iter){el.animate([{backgroundPosition:'0% 0'},{backgroundPosition:'100% 0'}],{duration:dur,iterations:iter||1,easing:`steps(${n},jump-none)`,fill:'forwards'})}
+function pburst(x,y,cols,n,dist,U){for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.4,dd=dist*(.6+Math.random()*.6),s=U*(1+(i%2));const d=fxEl('',{left:x+'px',top:y+'px',width:s+'px',height:s+'px',background:cols[i%cols.length]});
+  anim(d,[{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*dd}px),calc(-50% + ${Math.sin(a)*dd}px))`,opacity:1,offset:.7},{transform:`translate(calc(-50% + ${Math.cos(a)*dd*1.1}px),calc(-50% + ${Math.sin(a)*dd*1.1+8}px))`,opacity:0}],{duration:520,easing:'cubic-bezier(.2,.8,.4,1)'})}}
+function fxPT(from,to){const foe=$('foe').hidden?null:$('fimg'),fe=castEl(from),te=castEl(to);const T=te?rectOf(te):foe?rectOf(foe):{x:rectOf().w*.7,y:rectOf().h*.4,w:0,h:0};return{P:rectOf(fe||pcast()),T,tel:te||foe,foe}}
+const ARTFX={
+ fire(f,t){const {P,T,tel,foe}=fxPT(f,t);if(t&&!foe&&tel)T.y-=T.h*.32;const U=fxU(),dir=T.x<P.x?-1:1,dur=540,arc=Math.min(110,Math.abs(T.x-P.x)*.22),path=q=>[P.x+(T.x-P.x)*q,P.y+(T.y-P.y)*q-arc*4*q*(1-q)];
+   const b=fxSprite(FB(),12,12,U,{backgroundSize:'300% 100%'});playSheet(b,3,180,Infinity);
+   anim(b,Array.from({length:11},(_,i)=>{const [x,y]=path(i/10);return{transform:`translate(${x}px,${y}px) translate(-50%,-50%) scaleX(${dir})`}}),{duration:dur,easing:'linear'});
+   for(let i=1;i<10;i++)setTimeout(()=>{const [x,y]=path(i/10);const e=fxEl('',{left:x+'px',top:y+'px',width:U+'px',height:U+'px',background:i%2?'#ffd040':'#ff6a1a'});anim(e,[{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(-50%,calc(-50% + ${10+Math.random()*14}px))`,opacity:0}],{duration:380})},dur*i/10);
+   setTimeout(()=>{const e=fxSprite(EXPL(),24,24,Math.round(U*1.4),{left:T.x+'px',top:T.y+'px',transform:'translate(-50%,-50%)',backgroundSize:'500% 100%'});playSheet(e,5,420);anim(e,[{opacity:1},{opacity:1,offset:.85},{opacity:0}],{duration:440});
+     flash('#ffb040');shake(5);hitFlash(tel);pburst(T.x,T.y,['#ff6a1a','#ffd040','#fff6b0'],12,70,U)},dur-30)},
+ bolt(f,t){const {T,tel}=fxPT(f,t);const U=fxU(),cw=26,ch=Math.max(12,Math.ceil((T.y+6)/U));const rr=rnd(Date.now()%9973+7);
+   const url=pxc(cw,ch,R=>{let x=cw/2;const pts=[];for(let y=0;y<ch;y+=2+Math.floor(rr()*3)){x=Math.max(4,Math.min(cw-5,x+Math.round((rr()-.5)*8)));pts.push([x,y])}pts.push([cw/2,ch]);
+     const ln=(a,b,w,c)=>{const n=Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]))||1;for(let i=0;i<=n;i++)R(a[0]+(b[0]-a[0])*i/n-(w>>1),a[1]+(b[1]-a[1])*i/n,w,1,c)};
+     for(let i=1;i<pts.length;i++){ln(pts[i-1],pts[i],5,'#5a4aff');ln(pts[i-1],pts[i],3,'#ffe24a');ln(pts[i-1],pts[i],1,'#ffffff')}
+     for(let k=0;k<3;k++){const p=pts[2+Math.floor(rr()*(pts.length-3))];if(!p)continue;ln(p,[p[0]+(rr()>.5?6:-6),p[1]+6],1,'#ffe24a')}});
+   const el=fxEl('',{left:(T.x-cw*U/2)+'px',top:'0px',width:cw*U+'px',height:ch*U+'px',backgroundImage:`url(${url})`,backgroundSize:'100% 100%',imageRendering:'pixelated'});
+   anim(el,[{opacity:1},{opacity:1,offset:.18},{opacity:0,offset:.24},{opacity:1,offset:.36},{opacity:.2,offset:.5},{opacity:1,offset:.6},{opacity:0}],{duration:520,easing:'steps(1)'});
+   flash('#fff9c0');shake(6);hitFlash(tel);setTimeout(()=>hitFlash(tel),200);pburst(T.x,T.y,['#ffe24a','#ffffff','#8a7aff'],14,80,U)},
+ ice(f,t){const {P,T,tel}=fxPT(f,t);const U=fxU(),sh=SHARD();
+   for(let i=0;i<5;i++)setTimeout(()=>{const ox=(Math.random()-.5)*50,oy=(Math.random()-.5)*50,ang=Math.atan2(T.y+oy-P.y,T.x+ox-P.x)*180/Math.PI+90;const el=fxSprite(sh,7,11,U,{backgroundSize:'100% 100%'});
+     anim(el,[{transform:`translate(${P.x}px,${P.y}px) translate(-50%,-50%) rotate(${ang}deg)`,opacity:.2},{transform:`translate(${(P.x+T.x)/2}px,${(P.y+T.y)/2}px) translate(-50%,-50%) rotate(${ang}deg)`,opacity:1,offset:.3},{transform:`translate(${T.x+ox}px,${T.y+oy}px) translate(-50%,-50%) rotate(${ang}deg)`,opacity:1}],{duration:340,easing:'ease-in'})},i*70);
+   setTimeout(()=>{const e=fxSprite(ICEB(),24,24,Math.round(U*1.6),{left:T.x+'px',top:(T.y+T.h*.15)+'px',transform:'translate(-50%,-50%)',backgroundSize:'300% 100%'});playSheet(e,3,240);
+     anim(e,[{opacity:1},{opacity:1,offset:.75},{opacity:0}],{duration:640});flash('#bff3ff');hitFlash(tel);setTimeout(()=>{pburst(T.x,T.y,['#e8fbff','#6ad5ff','#9ae8ff'],16,90,U);shake(3)},480)},640)},
+ slash(f,t){const {T,tel}=fxPT(f,t);const U=fxU(),sl=SLASH();
+   for(let i=0;i<2;i++)setTimeout(()=>{const sx=i?-1:1,e=fxSprite(sl,32,32,Math.round(U*1.3),{left:T.x+'px',top:T.y+'px',backgroundSize:'400% 100%'});playSheet(e,4,200);
+     anim(e,[{transform:`translate(-50%,-50%) scaleX(${sx})`,opacity:1},{transform:`translate(-50%,-50%) scaleX(${sx})`,opacity:1,offset:.7},{transform:`translate(-50%,-50%) scaleX(${sx})`,opacity:0}],{duration:330});
+     hitFlash(tel);pburst(T.x,T.y,['#ffffff','#bfe0ff'],8,56,U)},i*140);flash('#ffffff')}
+};
+{const _fx=FX;FX=function(kind,from,to){if(RM()||S.screen!=='play')return _fx(kind,from,to);let k=kind,f=from,t=to;
+  if(k&&k.includes(':')){const [a,ft]=k.split(':');const [fa,fb]=(ft||'').split('>');k=a;f=f||fa;t=t||fb}
+  if(ARTFX[k]){try{return ARTFX[k](f,t)}catch(e){console.warn('art fx',e)}}return _fx(kind,from,to)}}
+
+/* ---------- 10. Battle & latar: unit, status pemain, partikel ambien ---------- */
+{const _rb=renderBattle;renderBattle=function(){artUnits();const r=_rb.apply(this,arguments);const B=S.bt;if(B){const pc=pcast();if(pc&&pc.classList&&pc.classList.contains('ch'))stOverlay(pc,B.ps)}return r}}
+function artAmb(){const pl=$('play');if(!pl)return;let a=$('artamb');const bg=lastBg||'';if(!a){a=document.createElement('div');a.id='artamb';const pb=$('pbg');if(pb&&pb.parentNode===pl)pb.after(a);else pl.prepend(a)}
+  if(a.dataset.bg===bg)return;a.dataset.bg=bg;a.innerHTML=ambHTML(AMB[bg],S.bt?12:10)}
+{const _rp=renderPlay;renderPlay=function(){artUnits();const r=_rp.apply(this,arguments);try{artAmb()}catch(e){}return r}}
+
+/* ---------- 11. Landskap sahaja: telefon potret -> amaran penuh skrin, permainan dijeda ---------- */
+ART.blk=false;
+function artOrient(){const de=document.documentElement,iw=innerWidth,ih=innerHeight;
+  const blk=ih>iw&&iw<=900&&(matchMedia('(pointer:coarse)').matches||matchMedia('(orientation:portrait)').matches&&iw<=700);
+  de.classList.toggle('ls',!blk&&ih<=560);
+  let o=$('rotblk');if(!o){o=document.createElement('div');o.id='rotblk';o.setAttribute('role','alertdialog');o.setAttribute('aria-modal','true');o.tabIndex=-1;
+    o.innerHTML='<div class="rb"><div class="rbph"><i></i></div><b>🔄 Pusingkan telefon ke landskap untuk main</b><small>Game dijeda. Pusing telefon kau — permainan sambung semula macam biasa.</small></div>';
+    ['pointerdown','pointerup','click','touchstart','touchend','mousedown','wheel','contextmenu'].forEach(ev=>o.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation()},{passive:false}));document.body.append(o)}
+  if(blk!==ART.blk){ART.blk=blk;o.hidden=!blk;de.classList.toggle('blk',blk);
+    if(blk){try{if(typeof WK!=='undefined'){WK.dir=0;WK.tgt=null}}catch(e){}try{musicStop()}catch(e){}if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();o.focus({preventScroll:true})}
+    else{try{musicFor()}catch(e){}}}
+  else o.hidden=!blk;
+  ART.uk='';artUnits()}
+addEventListener('resize',artOrient);addEventListener('orientationchange',()=>setTimeout(artOrient,150));
+['keydown','keyup','keypress'].forEach(ev=>addEventListener(ev,e=>{if(ART.blk){e.preventDefault();e.stopImmediatePropagation()}},true));
+{const _wo=walkOn;walkOn=function(){return !ART.blk&&_wo.apply(this,arguments)}}
+/* pemasa soalan berhenti semasa amaran landskap (salinan qTimer + semakan ART.blk) */
+function qTimer(key,sec,valid,onEnd){if(QT&&QT.key===key){qPaint();return}qStop();
+  QT={key,sec,left:sec*1000,valid,onEnd,last:performance.now()};
+  QT.iv=setInterval(()=>{if(!QT)return;const now=performance.now(),dt=now-QT.last;QT.last=now;if(!QT.valid())return qStop();
+    if(ART.blk||S.pcol||(S.screen==='play'&&!$('status').hidden)||document.hidden||(typeof MP!=='undefined'&&MP.x&&MP.x.k==='vote'))return;
+    QT.left-=dt;qPaint();if(QT.left<=0){const f=QT.onEnd;qStop();f()}},100);qPaint()}
+/* butang tahan: tiada menu salin/pilih teks */
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('button,.wb,.wsp,#walk,.cmd,#play img,#title img'))e.preventDefault()});
+document.addEventListener('selectstart',e=>{if(e.target.closest&&!e.target.closest('input,textarea')&&e.target.closest('#walk,.wb,button'))e.preventDefault()});
+
+artOrient();
+/* ---------- 12. Susun NPC jalan: jarak sekata ikut skala piksel ---------- */
+{const _ws=walkSpots;walkSpots=function(){const a=_ws.apply(this,arguments);const wu=ART.u.wu,gap=Math.max(wu*34,230),x0=Math.max(120,wu*16);a.forEach((s,i)=>s.x=x0+i*gap);return a}}
+
+/* ---------- 13. Latar battle ikut tema + jalur tanah ---------- */
+const STORYBG={slime:'field',goblin:'gE',ghost:'gD',golem:'gC',raiden:'arena',lich:'library',kraken:'gB',salamander:'volcano',wyvern:'gA',noir:'castle'};
+{const _sb=startBattle;startBattle=function(foe,ctx,o){o=o||{};if(!o.bg&&foe&&foe.key&&STORYBG[foe.key])o=Object.assign({},o,{bg:STORYBG[foe.key]});return _sb.call(this,foe,ctx,o)}}
+function artBtStage(){const pl=$('play');if(!pl)return;let g=$('btgnd');pl.classList.toggle('btl',!!S.bt);if(!S.bt){if(g)g.hidden=true;return}
+  if(!g){g=document.createElement('div');g.id='btgnd';($('artamb')||$('pbg')).after(g)}g.hidden=false;const bg=lastBg;if(g.dataset.bg!==bg){g.dataset.bg=bg;g.style.backgroundImage=`url(${gtileURL(bg)})`}}
+{const _rp2=renderPlay;renderPlay=function(){const r=_rp2.apply(this,arguments);try{artBtStage()}catch(e){}return r}}
+{const _mf=musicFor;musicFor=function(){if(ART.blk)return musicStop();return _mf.apply(this,arguments)}}
+
+/* tingkap musuh: bar HP; maze: lantai bertema */
+{const _rb2=renderBattle;renderBattle=function(){const r=_rb2.apply(this,arguments);const B=S.bt,e=document.querySelector('#bwin .ffe');if(B&&e&&!e.querySelector('.ffbar')){const hp=e.querySelector('.ffhp');if(hp)hp.insertAdjacentHTML('afterend',`<div class="ffbar"><i style="width:${Math.max(0,B.foe.hp/B.foe.mhp*100)}%"></i></div>`)}return r}}
+{const _rp3=renderPlay;renderPlay=function(){const r=_rp3.apply(this,arguments);try{const p=$('panel');if(S.mz&&p)p.style.setProperty('--mzt',`url(${gtileURL(S.mz.bg)})`)}catch(e){}return r}}
+
 
 /* ================= CO-OP MQTT — untuk website biasa ================= */
 function mqttRoom(){
