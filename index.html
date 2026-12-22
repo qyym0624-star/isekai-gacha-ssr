@@ -983,6 +983,20 @@ small.auto{font-size:11px;opacity:.65;max-width:120px;text-align:right}
 #bwin,#bwin *,#blog,.ffmsg,.ffmsg *{text-shadow:0 1px 2px rgba(0,0,0,.7)!important}
 #bwin .itg,#bwin .bar13 em{text-shadow:none!important}
 #bwin .bar13 em{text-shadow:0 0 2px rgba(0,0,0,.9)!important}
+
+/* v17 skill tree info */
+.node13.can{border-color:#6dff8a;box-shadow:0 0 0 1px #6dff8a inset}
+.node13.lk{filter:saturate(.25) brightness(.8)}
+.node13.sel{outline:2px solid #ffd84a;outline-offset:1px;background:#3b2f14}
+.tcls{cursor:pointer;background:#131637;border:1px solid #ffca67;color:#ffdc8a;border-radius:6px;padding:3px 10px;font:800 clamp(12px,1.4vw,15px) var(--lab)}.tcls.sel{background:#3b2f14}
+.tinfo13{margin:10px 0;background:#10163a;border:2px solid #ffca67;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.tinfo13.empty{border-style:dashed;border-color:#6c6491;color:#cfcae5;font-size:14px;text-align:center}
+.tinfo13 .tih{display:flex;align-items:center;gap:10px}.tinfo13 .tih img{width:40px;height:40px}
+.tinfo13 .tih b{display:block;font-size:17px;color:#ffdc8a}.tinfo13 .tih small{font-size:12px;opacity:.8}
+.tinfo13 .tmp{margin-left:auto;background:#3d8cff;color:#fff;font-weight:800;border-radius:8px;padding:3px 9px;font-size:13px}
+.tinfo13 .tnum{font-size:18px;font-weight:800;color:#fff;background:#1c2556;border-radius:6px;padding:6px 10px}
+.tinfo13 p{margin:0;font-size:14px;line-height:1.4}
+.tinfo13 .treq{font-size:13px;color:#a8f0b8}.tinfo13 .tnote{font-size:11px;opacity:.6}
 </style>
 </head>
 <body>
@@ -2782,7 +2796,7 @@ function renderStatus(to){
 }
 function onStatus(e){const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,s=$('status');SFX.sel();
   if(b.id==='stClose'||b.id==='stX'){const to=s.dataset.to;S.stOpen=false;s.hidden=true;S.stTab='st';if(S.screen!=='play')return;if(to)go(to);else{save();renderPlay()}return}
-  if(d.crew)return crewAction(d.crew,s);if(d.k2){if(!S.bt){S.kuasa2=+d.k2;save();toast('Kuasa kedua: '+slots13()[+d.k2].n,'#6dff8a')}return renderStatus(s.dataset.to)}if(d.learn||d.refund||d.second!==undefined)return change13(d,s);if(d.tab){S.stTab=d.tab;return renderStatus(s.dataset.to)}
+  if(d.crew)return crewAction(d.crew,s);if(d.k2){if(!S.bt){S.kuasa2=+d.k2;save();toast('Kuasa kedua: '+slots13()[+d.k2].n,'#6dff8a')}return renderStatus(s.dataset.to)}if(d.tinfo){const q=d.tinfo.split(':');S.tSel13=q[0]==='card'?{t:'card',id:+q[1]}:q[0]==='cls'?{t:'cls'}:{t:'tree',i:+q[1],side:+q[2]};SFX.sel&&SFX.sel();renderStatus(s.dataset.to);const el=$('status').querySelector('.tinfo13');if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'});return}if(d.learn||d.refund||d.second!==undefined)return change13(d,s);if(d.tab){S.stTab=d.tab;return renderStatus(s.dataset.to)}
   if(d.up){if(d.up==='c'){if(S.sp>=S.clv){S.sp-=S.clv;S.clv++;FX('buff')}}else{const id=+d.up,l=S.inv[id];if(S.sp>=l&&l<5){S.sp-=l;S.inv[id]++;FX('buff')}}SFX.lvl();save();return renderStatus(s.dataset.to)}
   if(d.equ){if(+d.equ===S.extraSkill)S.extraSkill=S.uniq;S.uniq=+d.equ;save();return renderStatus(s.dataset.to)}
   if(d.use){useItem(d.use);save();return renderStatus(s.dataset.to)}if(d.bcat){S.bagCat=d.bcat;return renderStatus(s.dataset.to)}if(d.uneq){if(S.bt)return toast('Tunggu battle selesai');unequip(d.uneq);save();return renderStatus(s.dataset.to)}if(d.revt){const q=d.revt.split(':');reviveMem(q[0],q[1]);save();return renderStatus(s.dataset.to)}
@@ -4332,16 +4346,41 @@ function slots13(){
  const level=S.nodes13||0;
  return [{...CL().sk,mp:5},level>=1&&spec13(1),level>=2&&spec13(2),UQ(),second13(),level>=3&&spec13(3)]
 }
+
+function tInfo13(){const sel=S.tSel13;if(!sel)return `<div class="tinfo13 empty">👆 Tekan mana-mana skill untuk lihat DAMAGE, kos MP dan kelebihan dia.</div>`;
+ const p=ATK()+S.lv+ST(CL().sk.st)*1.3,R=x=>Math.max(1,Math.round(x)),lv=S.nodes13||0;let v,typ,eff,num,req='',act='';
+ if(sel.t==='tree'){const i=sel.i,side=sel.side;v=spec13(i,side);const locked=i!==3&&lv&&S.path13!==side,has=!locked&&lv>=i;
+  typ=i===3?'ULTIMATE':side===1?'Laluan PERTAHANAN':'Laluan SERANGAN';
+  if(i===3){num=`💥 ~${R(p*2.8)} DAMAGE`;eff='Serangan paling kuat. Pasti kena (tak boleh miss). Boleh guna SEKALI je setiap battle.'}
+  else if(v.k==='guard'){num=`💥 ~${R(p*.8)} DAMAGE`;eff='Serang sambil bertahan: damage yang kau terima giliran tu dikurangkan separuh.'}
+  else if(v.k==='heal'){num=`❤ +${R(p*1.45)} HP`;eff='Pulihkan HP kau sendiri.'}
+  else if(v.k==='buff'){num='⚔ Serangan +6';eff='Naikkan serangan sepanjang battle (boleh tindan sampai +30).'}
+  else{num=`💥 3 × ~${R(p*.58)} = ~${R(p*.58*3)} DAMAGE`;eff='Tiga pukulan berturut-turut. Bonus serangan (buff) ditambah pada setiap pukulan.'}
+  if(locked)req='🔒 Dikunci: kau dah pilih laluan lain. Reset laluan (500 G) untuk tukar.';
+  else if(has)req='✓ Dah dipelajari.';
+  else{const need=[];if(lv!==i-1)need.push('belajar skill sebelum ni dulu');if(S.lv<min13[i])need.push('capai LV '+min13[i]);if(S.sp<cost13[i])need.push('perlu '+cost13[i]+' SP (ada '+S.sp+')');
+   req=need.length?'Syarat: '+need.join(' · '):'Boleh belajar sekarang: '+cost13[i]+' SP';
+   act=`<button class="btn sm" data-learn="${i}" data-side="${side}" ${need.length||S.bt?'disabled':''}>BELAJAR · ${cost13[i]} SP</button>`}
+  if(i===2&&!locked&&!has)req+=' · Pilihan laluan ni kekal sampai reset.';
+ }else if(sel.t==='cls'){v=CL().sk;typ='SKILL KELAS';num=`💥 ~${R(ATK()+S.lv+ST(v.st)*1.3)} DAMAGE`;eff='Skill asas kelas kau. Sentiasa ada dalam battle. Naik level di tab SKILL.';req='✓ Sentiasa ada.';v={...v,mp:5}}
+ else{const u=SKILLS[sel.id];if(!u||!S.inv[u.id])return '';v=u;const l=S.inv[u.id]||1,lm=lvM(l),base=(3+S.lv*1.2+ATK()*.35)*lm,pw=u.pw*(S.pers==='chuuni'?1.3:1);typ='KAD GACHA · '+RNAME[u.ri]+' '+rStar(u.ri)+' · LV '+l+'/5';
+  const T={dmg:[`💥 ~${R(base*pw)} DAMAGE`,'Serangan terus.'],heal:[`❤ +${R((6+S.lv*2)*pw*lm)} HP`,'Pulihkan HP kau.'],buff:[`⚔ Serangan +${R((2+3*pw)*lm)} · ❤ +${R(4*pw*lm)} HP`,'Naikkan serangan sepanjang battle dan pulih sikit HP.'],multi:[`💥 3 × ~${R(base*pw/2.5)} = ~${R(base*pw/2.5*3)} DAMAGE`,'Tiga pukulan berturut-turut.'],guard:[`💥 ~${R(base*pw*.6)} DAMAGE`,'Serang sambil bertahan: damage diterima dikurangkan separuh.'],drain:[`💥 ~${R(base*pw*.8)} DAMAGE · ❤ sedut ~${R(base*pw*.4)} HP`,'Serang dan curi separuh damage jadi HP kau.'],weak:[`💥 ~${R(base*pw*.5)} DAMAGE`,'Dedahkan kelemahan musuh: serangan seterusnya ×1.5.'],plot:[`💥 ~${R(base*6.5)} DAMAGE · ❤ HP penuh`,KTXT.plot],truck:['💥 '+Math.round((30+4*l))+'% HP musuh',KTXT.truck],card:['❤💧 HP & MP penuh',KTXT.card],wall:['💥 Musuh tinggal 1 HP (boss besar: 40% HP)',KTXT.wall],cat:[`💥 9 × ~${R(base*.4)} = ~${R(base*.4*9)} DAMAGE`,KTXT.cat],undo:['❤ HP penuh · buang status · bertahan',KTXT.undo]}[u.k]||['',skDesc(u)];
+  num=T[0];eff=T[1]+(elemOf(u.n,u.k).st?' Ada peluang beri kesan status.':'')+' Naik level kad = lebih kuat (+25% setiap LV).';
+  const isU=u===UQ(),is2=second13()===u;req=isU?'✓ Dipasang di Slot 1 (tukar di tab SKILL).':is2?'✓ Dipasang di Slot 2.':'Belum dipasang.';
+  if(!isU)act=`<button class="btn sm ${is2?'alt':''}" data-second="${u.id}" ${S.bt?'disabled':''}>${is2?'BUKA DARI SLOT 2':'PASANG DI SLOT 2'}</button>`}
+ return `<div class="tinfo13"><div class="tih">${rune13(v)}<div><b>${esc(v.n)}</b><small>${typ}</small></div><span class="tmp">${v.mp?v.mp+' MP':'0 MP'}</span></div><div class="tnum">${num}</div><p>${eff}</p><small class="treq">${req}</small>${act?`<div class="btns">${act}</div>`:''}<small class="tnote">Anggaran ikut ATK & LV kau sekarang. Damage sebenar berubah sikit (rawak, critical, pertahanan musuh).</small></div>`}
 function tree13(){
  const a=paths13[S.cls],lv=S.nodes13||0;
  const node=(i,side)=>{
  const v=spec13(i,side),locked=i!==3&&lv&&S.path13!==side,has=!locked&&lv>=i;
- return `<button class="node13 ${has?'active':''}" data-learn="${i}" data-side="${side}" ${locked||has||lv!==i-1||S.sp<cost13[i]||S.lv<min13[i]||S.bt?'disabled':''}>${rune13(v)}<span>${v.n}<small>${locked?'Dikunci':has?'✓ '+v.mp+' MP':'LV '+min13[i]+' · '+cost13[i]+' SP'}</small></span></button>`
+ const sel=S.tSel13&&S.tSel13.t==='tree'&&S.tSel13.i===i&&S.tSel13.side===side,can=!locked&&!has&&lv===i-1&&S.sp>=cost13[i]&&S.lv>=min13[i];
+ return `<button class="node13 ${has?'active':''} ${locked?'lk':''} ${can?'can':''} ${sel?'sel':''}" data-tinfo="tree:${i}:${side}">${rune13(v)}<span>${v.n}<small>${locked?'Dikunci':has?'✓ '+v.mp+' MP':'LV '+min13[i]+' · '+cost13[i]+' SP'}</small></span></button>`
  };
  return `<div class="info13">${CL().n} · LV ${S.lv} · ${S.sp} SP · ${S.gold} G</div>
  <section class="tree13"><div class="hero13"><img class="px" src="${img('p')}" alt=""><strong>${esc(S.name)}</strong></div>
- <div class="fork13"><b>${CL().sk.n}</b><div class="branches13">${[0,1].map(j=>'<div><b>'+a[j]+'</b>'+node(1,j)+node(2,j)+'</div>').join('')}</div>${node(3,S.path13||0)}</div>
- <div class="library13"><b>UNIVERSAL</b><small>Tekan kad untuk slot 2</small><div>${Object.keys(S.inv).filter(id=>S.inv[id]&&SKILLS[id]).map(id=>{const u=SKILLS[id];return `<button class="node13 ${second13()===u?'active':''}" data-second="${id}" ${u===UQ()?'disabled':''}>${rune13(u)}<span>${u.n}<small>${u===UQ()?'Slot 1':u.mp+' MP'}</small></span></button>`}).join('')||'Belum ada kad'}</div></div></section>
+ <div class="fork13"><button class="tcls ${S.tSel13&&S.tSel13.t==='cls'?'sel':''}" data-tinfo="cls:0:0">${CL().sk.n} ⓘ</button><div class="branches13">${[0,1].map(j=>'<div><b>'+a[j]+'</b>'+node(1,j)+node(2,j)+'</div>').join('')}</div>${node(3,S.path13||0)}</div>
+ <div class="library13"><b>UNIVERSAL</b><small>Tekan kad untuk lihat & pasang di slot 2</small><div>${Object.keys(S.inv).filter(id=>S.inv[id]&&SKILLS[id]).map(id=>{const u=SKILLS[id];return `<button class="node13 ${second13()===u||u===UQ()?'active':''} ${S.tSel13&&S.tSel13.t==='card'&&S.tSel13.id===+id?'sel':''}" data-tinfo="card:${id}">${rune13(u)}<span>${u.n}<small>${u===UQ()?'Slot 1':u.mp+' MP'}</small></span></button>`}).join('')||'Belum ada kad'}</div></div></section>
+ ${tInfo13()}
  <div class="k">⚔ KUASA KEDUA UNTUK BATTLE</div><p class="hint">Battle cuma tunjuk Serang, Skill Kelas dan SATU kuasa kedua. Pilih di sini.</p><div class="opts k2pick">${slots13().map((v,i)=>i&&v?`<button class="opt ${k2i()===i?'right':''}" data-k2="${i}" ${S.bt?'disabled':''}><span>${rune13(v)} <b>${v.n}</b> <small>${K2LBL[i]}</small></span><span class="eff">${k2i()===i?'✓ DIPAKAI':v.mp+' MP'}</span></button>`:'').join('')||'<p class="hint">Belum ada kuasa. Belajar skill laluan atau dapat kad gacha dulu.</p>'}</div>
  <div class="slots13">${slots13().map((v,i)=>'<div><small>'+['CLASS','CLASS','CLASS','UNIV. 1','UNIV. 2','ULTIMATE'][i]+'</small>'+(v?rune13(v)+v.n:'—')+'</div>').join('')}</div>
  <p class="hint">Pilih satu laluan. Kiri untuk buff dan serangan berganda. Kanan untuk pertahanan dan pemulihan. Ultimate sekali setiap battle. Tukar slot 1 di SKILL. Kuasa yang dipilih di atas akan muncul dalam battle.</p>
@@ -4352,7 +4391,7 @@ function change13(d,s){
  if(d.learn){
  const i=+d.learn,j=+d.side;
  if((S.nodes13||0)!==i-1||S.lv<min13[i]||S.sp<cost13[i]||i>1&&j!==S.path13)return;
- S.path13=j;S.nodes13=i;S.sp-=cost13[i]
+ S.path13=j;S.nodes13=i;S.sp-=cost13[i];toast('Dipelajari: '+spec13(i,j).n,'#6dff8a')
  }else if(d.second!==undefined){const id=+d.second;if(S.inv[id]&&id!==S.uniq)S.extraSkill=second13()?.id===id?null:id}
  else if(S.nodes13&&S.gold>=500&&confirm('Bayar 500 Gold untuk reset laluan dan dapatkan semula SP?')){S.gold-=500;S.sp+=[0,1,3,6][S.nodes13];S.nodes13=0;S.path13=null}
  save();renderStatus(s.dataset.to)
