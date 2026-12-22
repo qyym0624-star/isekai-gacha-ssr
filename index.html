@@ -2762,7 +2762,7 @@ function useItem(k){const it=ITEMS[k];if(!S.items[k])return false;let ok=true;
 
 /* ================= PERTARUNGAN ================= */
 const BIGF=['wyvern','noir','kraken','salamander','lich'];
-function storyFoe(k){const F={...FOES[k]};if(k==='raiden'){Object.assign(F,{hp:250,atk:13,exp:160,gold:65});if(S.flags.rai==='intel')F.atk=11;if(S.flags.rai==='friend')F.move='Thunder Slash';if(S.flags.rai==='rival')Object.assign(F,{hp:270,atk:15,gold:100})}if(k==='lich')Object.assign(F,{hp:285,atk:14});const tier={slime:0,golem:2,raiden:3,lich:3,kraken:4,salamander:4,wyvern:4,noir:5}[k]||0;
+function storyFoe(k){const F={...FOES[k]};if(k==='raiden'){Object.assign(F,{hp:250,atk:13,exp:160,gold:65});if(S.flags.rai==='intel')F.atk=11;if(S.flags.rai==='friend')F.move='Thunder Slash';if(S.flags.rai==='rival')Object.assign(F,{hp:270,atk:15,gold:100})}if(k==='lich')Object.assign(F,{hp:245,atk:11});if(k==='noir')Object.assign(F,{hp:640,atk:23});const tier={slime:0,golem:2,raiden:3,lich:3,kraken:4,salamander:4,wyvern:4,noir:5}[k]||0;
   return{key:k,name:F.name,tpl:F.tpl,pal:F.pal,move:F.move,hp:F.hp,atk:F.atk,exp:F.exp??10,gold:F.gold||0,tier,boss:k!=='slime',acts:BIGF.includes(k)?2:1}}
 const ELEM=[[/fire|flame|dragon|phoenix|meteor|spark|ramen|bloodrage|magma/i,'fire','burn'],[/ice|frost|freeze/i,'ice','freeze'],[/thunder|lightning|storm|bolt|flash/i,'bolt','stun'],
  [/venom|poison|fang|drain|steal/i,'dark','poison'],[/wind|gale|cutter|whistle|sneeze/i,'wind','dizzy'],[/nap|sleep|lullaby|song|tea|blessing|pact/i,'holy','sleep'],
