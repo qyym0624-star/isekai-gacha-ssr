@@ -2381,7 +2381,7 @@ const myWT=()=>Object.keys(WTYPE).find(t=>WTYPE[t][2].includes(S.cls))||'pedang'
 const wMatch=id=>!!(id&&ITEMS[id]&&((ITEMS[id].wt&&ITEMS[id].wt===myWT())||(ITEMS[id].at&&ITEMS[id].at===myAT())));
 /* Gate bertema: monster ikut tempat */
 HUNT.forEach((h,i)=>h.t=i);
-HUNT[0].drop=['gel','fang','fur'];HUNT[1].drop=['ecto','wing','fur'];HUNT[2].drop=['shard','ore','wing'];HUNT[3].drop=['coral','ecto','scale'];HUNT[4].drop=['feather','scale','ore'];HUNT[5].drop=['abyss','magma','scale'];
+HUNT[0].drop=['gel','fang','fur','ecto'];HUNT[1].drop=['ecto','wing','fur'];HUNT[2].drop=['shard','ore','wing'];HUNT[3].drop=['coral','ecto','scale'];HUNT[4].drop=['feather','scale','ore'];HUNT[5].drop=['abyss','magma','scale'];
 HUNT.push(
  {r:'A',t:4,n:'Lava Den',bg:'volcano',ch:3,lv:11,drop:['ember','magma','ore'],f:[['Fire Imp','m_horn',{h:'#3a1a0a',s:'#ff6a3a',o:'#5a1a0a',a:'#ffd040',b:'#2a0a0a',e:'#ffe066',n:'#ffd040'},'Fire Spit'],['Magma Slime','slime',{g:'#ff5a1a',e:'#ffe066'},'Magma Splash'],['Salamander Pup','wyvern',{g:'#c0401a',e:'#ffe066',w:'#ffb040',m:'#ffd040'},'Ember Bite']]},
  {r:'A',t:4,n:'Coral Cave',bg:'port',ch:3,lv:11,drop:['coral','pearl','scale'],f:[['Crab Knight','knight',{a:'#e0503a',o:'#8a2a1a',f:'#ffe066',e:'#ffe066',b:'#4a1a0a'},'Pincer Crush'],['Jellyfish','slime',{g:'#c08aff',e:'#3a1a6a'},'Sting'],['Sea Serpent','wyvern',{g:'#2a8aa0',e:'#ffe066',w:'#bff0ff',m:'#ff4a5a'},'Tidal Freeze']]}
@@ -3122,6 +3122,12 @@ CMDR.bayang={n:'Bayang Diri',el:'api',tpl:'m_hood',pal:{h:'#101018',s:'#3a3a52',
 SIDEQ.push({id:'lbq',ch:-1,g:'🔥 Luna · Latihan LIMIT BREAK',k:'cmd',c:'bayang',n:1,
  a:['Kau dah capai LV15. Aku boleh rasa elemen kau bergetar.','LIMIT BREAK ialah bila elemen kau dan jiwa kau jadi satu. Tapi kuasa tu takkan keluar selagi kau tak berdepan dengan diri sendiri.','Latihan ni senang: lawan Bayang kau sendiri. Bila nampak butang ✦ LIMIT BREAK berwarna-warni dalam menu LAWAN, tekan!'],
  z:['Itu dia! Kau rasa tak elemen tu mengalir dalam badan?','Mulai sekarang, butang ✦ LIMIT BREAK ada dalam menu LAWAN. Sekali setiap battle, kemudian rehat 3 battle.','Simpan untuk boss. Terutamanya bila boss bangun nyawa kedua.'],rw:{g:0,e:200,it:{ether:2}}});
+
+function pkAlign(){const pl=$('play');if(!pl||!pl.classList.contains('pkv'))return;const pf=$('pkfoe'),pm=$('pkme'),fi=$('fimg')||document.querySelector('#foe img'),me=document.querySelector('#cast.bt .ch.front,#cast.bt .ch[data-id=p]');
+ const W=innerWidth,pr=pl.getBoundingClientRect();
+ if(pf&&fi){const r=fi.getBoundingClientRect(),b=pf.getBoundingClientRect();let x=r.left-b.width-10;if(x<8)x=8;let y=r.top+r.height*.12;if(y+b.height>r.bottom)y=r.bottom-b.height;if(y<pr.top+6)y=pr.top+6;pf.style.setProperty('left',x+'px','important');pf.style.setProperty('top',y+'px','important');pf.style.setProperty('right','auto','important');pf.style.setProperty('bottom','auto','important');pf.style.setProperty('position','fixed','important')}
+ if(pm&&me){const r=me.getBoundingClientRect(),b=pm.getBoundingClientRect();let x=r.right+10;if(x+b.width>W-8)x=W-8-b.width;let y=r.bottom-b.height-r.height*.1;if(y<r.top)y=r.top;pm.style.setProperty('left',x+'px','important');pm.style.setProperty('top',y+'px','important');pm.style.setProperty('right','auto','important');pm.style.setProperty('bottom','auto','important');pm.style.setProperty('position','fixed','important')}}
+addEventListener('resize',()=>requestAnimationFrame(pkAlign));
 function hubClick(b){const d=b.dataset;
   if(sideAct(d))return;
   if(d.fdt){S.fdTab=d.fdt;return renderPlay()}if(d.smc){S.smCat=d.smc;return renderPlay()}if(d.slc){S.slCat=d.slc;return renderPlay()}
@@ -4589,7 +4595,7 @@ function doMove(i){const B=S.bt,F=B.foe,m=mvDef(typeof i==='string'?i:S.moves[i]
 function bwMoveInfo(i){const m=mvDef(S.moves[i]);if(!m)return '<div class="pkinfo sm"><small>Slot kosong.</small></div>'+lbBtn();const F=S.bt&&S.bt.foe,e=F&&(m.cat==='phy'||m.cat==='spc')?effM(m.el,foeEl(F)):1;
  return `<div class="pkinfo"><div>${elB(m.el,1)} <span class="ctag" style="--cc:${CATN[m.cat][1]}">${CATN[m.cat][0]}</span></div><b>${esc(m.n)} <small>LV${m.lv}</small></b><div class="pkmp">MP ${m.mp} · ada ${S.mp}/${MMP()}</div>${e>1?'<div class="ef up">▲ SANGAT BERKESAN</div>':e<1?'<div class="ef dn">▼ Kurang berkesan</div>':''}<small class="mvd1">${mvDesc(m)[0]||''}</small></div>`+lbBtn()}
 function renderBattlePK(){
- const B=S.bt,F=B.foe;hideWalk();$('play').classList.add('pkv');mvEnsure();const g=stg(B),fe=foeEl(F);
+ const B=S.bt,F=B.foe;hideWalk();$('play').classList.add('pkv');requestAnimationFrame(()=>{pkAlign();setTimeout(pkAlign,80);setTimeout(pkAlign,400)});mvEnsure();const g=stg(B),fe=foeEl(F);
  pimg();{const a=actv();if(B._shown!==a){B._shown=a;renderCast([a],'bt',null,null);pimg()}}
  const fo=$('foe');fo.hidden=false;if(fo.dataset.f!==F.name){fo.dataset.f=F.name;fo.innerHTML=`<img class="px${F.img?' art20':''}" id="fimg" src="${F.img||spr(F.tpl,F.pal)}" alt="${esc(F.name)}"><div class="fbar2" hidden><i id="fhp"></i></div><div id="fst" hidden></div><span id="fnm" hidden></span>`}
  fo.className=(F.boss?'boss':'')+(B.flb>0?' flb':'');stOverlay(fo,B.fs);
@@ -4619,7 +4625,7 @@ function renderBattlePK(){
  bw.innerHTML=msg+(right?`<div class="pkright">${right}</div>`:'');
  if(!dis){const f=bw.querySelector('.pkmv.on:not(:disabled),.pkc:not(:disabled),.pkit,.pkmv:not(:disabled)');if(f)f.focus({preventScroll:true})}
 }
-function hidePK(){$('play').classList.remove('pkv');delete document.getElementById('play').dataset.zone;zoneBg20(null);{const lb=document.querySelector('#cast .lb20');if(lb){lb.parentNode.classList.remove('lbon');lb.remove()}}['pkfoe','pkme'].forEach(id=>{const e=$(id);if(e)e.hidden=true})}
+function hidePK(){$('play').classList.remove('pkv');['pkfoe','pkme'].forEach(id=>{const e=$(id);if(e)e.removeAttribute('style')});delete document.getElementById('play').dataset.zone;zoneBg20(null);{const lb=document.querySelector('#cast .lb20');if(lb){lb.parentNode.classList.remove('lbon');lb.remove()}}['pkfoe','pkme'].forEach(id=>{const e=$(id);if(e)e.hidden=true})}
 function moveUI(){mvEnsure();learnCheck();const sel=S.mvSel||S.moves[0],sl=S.mvSlot??0,e=mvEl();
  const card=(k,extra='')=>{const m=mvDef(k);if(!m)return '';const kn=mvKnown(k),c=m.el?ELS[m.el].c:'#b9b2c8';return `<button class="mvc ${sel===k?'on':''} ${kn?'':'lock'} ${S.moves.includes(k)?'eq':''}" data-mvsel="${k}" style="--ec:${c}"><span class="mvn">${elIc(m.el)} ${esc(m.n)}</span><span class="mvs"><i style="--cc:${CATN[m.cat][1]}">${CATN[m.cat][0]}</i>${kn?`<b>${m.mp} MP</b>`:`<b>🔒 LV${m.req}</b>`}</span>${extra}</button>`};
  const m=mvDef(sel),kn=m&&mvKnown(sel),up=m&&!m.cls&&!m.card?((S.mlv||{})[sel]||1):m&&m.card?S.inv[m.card]:S.clv;
